@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playable Studio — Clickable Demo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e85d4a'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="https://duongttt.io.vn" target="_blank" rel="noreferrer">
+        <span class="brand-mark">P</span>
+        <span class="brand-text"><strong>Playable Studio</strong><small>demo by duongttt.io.vn</small></span>
+      </a>
+
+      <div class="topbar-center">
+        <label class="project-picker">
+          <span>Project</span>
+          <select id="projectSelect">
+            <option value="hyper">Neon Runner</option>
+            <option value="puzzle">Pair Pop</option>
+            <option value="rpg">Hero Siege</option>
+          </select>
+        </label>
+        <div class="variant-chips" id="variantChips"></div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="role-toggle" id="roleToggle">
+          <button data-role="agency" class="active">Agency</button>
+          <button data-role="client">Client</button>
+        </div>
+        <button class="btn btn-ghost" id="shareBtn">Share</button>
+        <button class="btn btn-ghost" id="resetBtn">Reset</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel build-panel">
+        <div class="panel-head">
+          <h2>Build</h2>
+          <span class="pill pill-ok" id="manifestPill">Manifest ✓</span>
+        </div>
+
+        <label class="upload" id="uploadLabel">
+          <input type="file" id="buildFile" accept=".zip,.html">
+          <span class="upload-icon">↑</span>
+          <span class="upload-title">Upload master build</span>
+          <span class="upload-sub">ZIP or single HTML · manifest required</span>
+        </label>
+
+        <div class="build-meta" id="buildMeta"></div>
+
+        <label class="switch-row agency-only">
+          <span><strong>Heavy assets</strong><small>Simulate a 3.2 MB asset payload</small></span>
+          <input type="checkbox" id="heavyToggle">
+        </label>
+
+        <div class="section-head"><h3>Network readiness</h3><span id="readinessMini"></span></div>
+        <div class="network-list" id="networkList"></div>
+
+        <div class="section-head"><h3>Variants</h3><button class="link-btn agency-only" id="addVariantBtn">+ New</button></div>
+        <div class="variant-list" id="variantList"></div>
+
+        <div class="section-head agency-only"><h3>Audit</h3><span class="muted">recent</span></div>
+        <div class="audit-list agency-only" id="auditList"></div>
+      </aside>
+
+      <section class="stage-panel">
+        <div class="stage-head">
+          <div class="stage-title"><span class="live-dot"></span><strong id="stageTitle">Neon Runner</strong><span class="pill agency-only" id="stageGenre">Hyper</span><span class="muted" id="stageSub">390 × 844 · HTML5</span></div>
+          <div class="stage-actions">
+            <button class="icon-btn" id="reloadBtn" title="Reload preview">↻</button>
+            <button class="icon-btn" id="fullscreenBtn" title="Open fullscreen">⤢</button>
+          </div>
+        </div>
+
+        <div class="phone-wrap">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen"><iframe id="previewFrame" sandbox="allow-scripts" title="Playable preview"></iframe></div>
+          </div>
+        </div>
+
+        <div class="event-strip">
+          <span class="event-label">Telemetry</span>
+          <span id="eventLog">waiting for interaction…</span>
+          <span class="event-count" id="eventCount">0 events</span>
+        </div>
+      </section>
+
+      <aside class="panel custom-panel">
+        <div class="panel-head"><h2>Customize</h2><span class="pill" id="rolePill">Agency</span></div>
+        <div class="custom-tabs" id="customTabs">
+          <button data-tab="brand" class="active">Brand</button>
+          <button data-tab="gameplay">Game</button>
+          <button data-tab="audio">Audio</button>
+          <button data-tab="cta">CTA</button>
+          <button data-tab="layout">Layout</button>
+          <button data-tab="language">Lang</button>
+        </div>
+        <div class="custom-body" id="customBody"></div>
+      </aside>
+    </main>
+
+    <footer class="bottombar">
+      <div class="readiness">
+        <div class="readiness-top"><strong id="readinessText">5/5 ready</strong><span class="muted" id="sizeText">0.4 MB estimated</span></div>
+        <div class="progress"><span id="progressBar"></span></div>
+        <div class="readiness-note" id="readinessNote">All primary networks pass.</div>
+      </div>
+      <div class="bottom-actions">
+        <button class="btn btn-ghost" id="exportsBtn">Exports <span id="exportCount">0</span></button>
+        <button class="btn btn-soft" id="validateBtn">Validate all</button>
+        <button class="btn btn-primary" id="exportAllBtn">Export all</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><h2 id="modalTitle"></h2><button class="icon-btn" data-close-modal>×</button></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

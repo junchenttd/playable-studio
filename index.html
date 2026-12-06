@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Playable Studio builds playable ads for hyper-casual, puzzle, and RPG mobile games — with a client dashboard to customize and export network-ready builds.">
+  <meta name="theme-color" content="#f4efe6">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://junchenttd.github.io/playable-studio/">
+  <meta property="og:title" content="Playable Studio — Playable ads for mobile games">
+  <meta property="og:description" content="Make them play before they install. Playable ads for hyper-casual, puzzle, and RPG teams — with a client dashboard for customization and network-ready export.">
+  <meta property="og:image" content="https://junchenttd.github.io/playable-studio/assets/dashboard.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Playable Studio — Playable ads for mobile games</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e85d4a'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Playable Studio home">
+        <span class="brand-mark">P</span>
+        <span class="brand-text"><strong>Playable Studio</strong><small>by duongttt.io.vn</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="demo/?project=hyper">Play demo</a>
+        <a class="btn btn-primary" href="#contact">Start a pilot</a>
+      </div>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="#contact">Start a pilot</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> Playable ads for mobile games</p>
+          <h1>Make them <em>play</em><br>before they install.</h1>
+          <p class="hero-sub">We design and build playable ads for hyper-casual, puzzle, and RPG teams. Your team customizes the build in a browser, validates it for each network, and downloads it — without waiting on a developer.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="demo/?project=hyper">Play the live demo <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost btn-lg" href="#contact">Start a pilot</a>
+          </div>
+          <p class="hero-note">No deck. Play three working builds first.</p>
+
+          <div class="hero-meta">
+            <div><span>Genres</span><strong>Hyper · Puzzle · RPG</strong></div>
+            <div><span>Networks</span><strong>AppLovin · Unity · Google · Mintegral · Meta</strong></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Animated playable preview">
+          <div class="float-chip chip-brand"><span class="chip-dots"><i></i><i></i><i></i></span><b>Brand</b><small>colors locked</small></div>
+          <div class="float-chip chip-cta"><span class="chip-icon">↗</span><b>CTA</b><small>iOS + Android</small></div>
+          <div class="float-chip chip-layout"><span class="chip-icon">✥</span><b>Layout</b><small>drag to place</small></div>
+
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="mini-hud">
+                <span class="mini-logo">PAIR POP</span>
+                <span class="mini-sound">♪</span>
+              </div>
+              <div class="mini-stats">
+                <div><b>18</b><span>MOVES</span></div>
+                <div><b>0/8</b><span>PAIRS</span></div>
+                <div><b>45s</b><span>TIME</span></div>
+              </div>
+              <p class="mini-hint">MATCH PAIRS</p>
+              <div class="mini-grid" id="miniGrid">
+                <button class="mini-tile" style="--tile:#FF6B6B" aria-label="tile">✦</button>
+                <button class="mini-tile" style="--tile:#2ED3B7" aria-label="tile">◆</button>
+                <button class="mini-tile" style="--tile:#FFC857" aria-label="tile">✦</button>
+                <button class="mini-tile" style="--tile:#7C5CFF" aria-label="tile">●</button>
+                <button class="mini-tile" style="--tile:#2ED3B7" aria-label="tile">●</button>
+                <button class="mini-tile is-open" style="--tile:#FF6B6B" aria-label="tile">◆</button>
+                <button class="mini-tile" style="--tile:#4EA8FF" aria-label="tile">✦</button>
+                <button class="mini-tile" style="--tile:#FFC857" aria-label="tile">★</button>
+                <button class="mini-tile" style="--tile:#FF6B9A" aria-label="tile">★</button>
+                <button class="mini-tile" style="--tile:#7C5CFF" aria-label="tile">✦</button>
+                <button class="mini-tile" style="--tile:#4EA8FF" aria-label="tile">◆</button>
+                <button class="mini-tile is-open" style="--tile:#FF6B6B" aria-label="tile">◆</button>
+                <button class="mini-tile" style="--tile:#2ED3B7" aria-label="tile">●</button>
+                <button class="mini-tile" style="--tile:#FFC857" aria-label="tile">✦</button>
+                <button class="mini-tile" style="--tile:#FF6B9A" aria-label="tile">★</button>
+                <button class="mini-tile" style="--tile:#4EA8FF" aria-label="tile">◆</button>
+              </div>
+              <a class="mini-cta" href="demo/?project=puzzle">Play free</a>
+            </div>
+          </div>
+
+          <span class="live-tag"><span class="live-dot"></span> Live sample</span>
+        </div>
+      </div>
+
+      <div class="wrap network-strip" aria-label="Supported ad networks">
+        <span>Built for the networks your UA team already buys</span>
+        <div class="network-names">
+          <b>AppLovin</b><b>Unity Ads</b><b>Google Ads</b><b>Mintegral</b><b>Meta</b>
+        </div>
+      </div>
+    </section>
+
+    <section class="section problem">
+      <div class="wrap">
+        <div class="section-intro reveal">
+          <p class="eyebrow">The real bottleneck</p>
+          <h2>Your playable bottleneck isn’t the idea.<br><em>It’s the loop.</em></h2>
+        </div>
+        <div class="problem-grid">
+          <article class="problem-card reveal">
+            <span class="num">01</span>
+            <h3>Every variant is a dev ticket.</h3>
+            <p>Changing a CTA, a color, or an end card turns into another build request. The test matrix waits.</p>
+          </article>
+          <article class="problem-card reveal">
+            <span class="num">02</span>
+            <h3>Every network has its own rules.</h3>
+            <p>File size, MRAID, store click, package type, orientation. One build does not run everywhere.</p>
+          </article>
+          <article class="problem-card reveal">
+            <span class="num">03</span>
+            <h3>Every client review restarts production.</h3>
+            <p>Feedback lives in chat, not in the build. The agency rebuilds; the client waits.</p>
+          </article>
+        </div>
+        <p class="problem-close reveal">We built the loop we wanted: <strong>one master build, client-safe controls, network-ready export.</strong></p>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">What we do</p>
+            <h2>One studio. Three ways to ship.</h2>
+          </div>
+          <p class="section-lede">Start with a playable. Add variants. Or plug your own build into the dashboard.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <span class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 6.5h4"/><path d="M10 17.5h4"/></svg>
+            </span>
+            <h3>Playable ad production</h3>
+            <p>Concept, hook, art, HTML5 build, and QA. Built around the one interaction that proves your game.</p>
+            <span class="tags"><i>Hyper</i><i>Puzzle</i><i>RPG</i></span>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>
+            </span>
+            <h3>Variants &amp; localization</h3>
+            <p>Opening hooks, end cards, languages, and platform-specific builds. Designed for testing, not one-off files.</p>
+            <span class="tags"><i>Hooks</i><i>End cards</i><i>5+ languages</i></span>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg>
+            </span>
+            <h3>Branded gamification</h3>
+            <p>Campaign minigames, WebAR, Zalo/WeChat mini apps. When the ad needs to be the experience.</p>
+            <span class="tags"><i>Campaigns</i><i>WebAR</i><i>Mini apps</i></span>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.6"/><circle cx="16" cy="12" r="1.6"/><circle cx="10" cy="17" r="1.6"/></svg>
+            </span>
+            <h3>Client dashboard</h3>
+            <p>Your team edits approved fields, previews on device, validates for each network, and downloads the build.</p>
+            <span class="tags"><i>Brand locks</i><i>Validation</i><i>Export</i></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section work" id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Sample builds</p>
+            <h2>Play the work,<br><em>not the deck.</em></h2>
+          </div>
+          <p class="section-lede">Three working demos across the genres we know best. Open one, change it, export it.</p>
+        </div>
+
+        <div class="work-grid">
+          <a class="work-card work-hyper reveal" href="demo/?project=hyper">
+            <div class="work-visual">
+              <div class="hyper-sky"><i></i><i></i><i></i></div>
+              <div class="hyper-ground"></div>
+              <span class="hyper-player"></span>
+              <span class="hyper-obstacle o1"></span>
+              <span class="hyper-obstacle o2"></span>
+              <span class="hyper-score">07</span>
+              <span class="hyper-hint">TAP TO JUMP</span>
+            </div>
+            <div class="work-body">
+              <span class="work-genre">Hyper-casual</span>
+              <h3>Neon Runner</h3>
+              <p>One tap. Instant fail state. A hook you can test in three seconds.</p>
+              <span class="work-link">Play sample <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a class="work-card work-puzzle reveal" href="demo/?project=puzzle">
+            <div class="work-visual">
+              <div class="work-puzzle-hud"><span>18 <small>MOVES</small></span><span>0/8 <small>PAIRS</small></span><span>45s <small>TIME</small></span></div>
+              <div class="work-grid-tiles">
+                <i style="--tile:#FF6B6B"></i><i style="--tile:#2ED3B7"></i><i style="--tile:#FFC857"></i><i style="--tile:#7C5CFF"></i>
+                <i style="--tile:#2ED3B7"></i><i style="--tile:#FF6B6B"></i><i style="--tile:#4EA8FF"></i><i style="--tile:#FFC857"></i>
+                <i style="--tile:#FF6B9A"></i><i style="--tile:#7C5CFF"></i><i style="--tile:#4EA8FF"></i><i style="--tile:#FF6B6B"></i>
+              </div>
+              <span class="work-puzzle-cta">PLAY FREE</span>
+            </div>
+            <div class="work-body">
+              <span class="work-genre">Puzzle</span>
+              <h3>Pair Pop</h3>
+              <p>Match pairs under move and timer pressure. Built around the satisfying near-win.</p>
+              <span class="work-link">Play sample <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a class="work-card work-rpg reveal" href="demo/?project=rpg">
+            <div class="work-visual">
+              <div class="work-rpg-label">ENEMY · 120 HP</div>
+              <div class="work-hp"><i></i></div>
+              <div class="work-monster"><span class="eye l"></span><span class="eye r"></span><span class="horn l"></span><span class="horn r"></span></div>
+              <div class="work-hero"><span class="hero-head"></span><span class="hero-body"></span><span class="hero-sword"></span></div>
+              <div class="work-actions"><span>Attack</span><span class="skill">Flame</span></div>
+              <span class="work-rpg-cta">SUMMON NOW</span>
+            </div>
+            <div class="work-body">
+              <span class="work-genre">RPG</span>
+              <h3>Hero Siege</h3>
+              <p>Hero, skill, HP. A battle slice with a clear summon CTA.</p>
+              <span class="work-link">Play sample <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </div>
+        <p class="work-note reveal">Demo builds, not client campaigns. The point is the loop: your game, your brand, your variant.</p>
+      </div>
+    </section>
+
+    <section class="section dashboard-section" id="dashboard">
+      <div class="wrap dashboard-grid">
+        <div class="dashboard-copy reveal">
+          <p class="eyebrow">The client workspace</p>
+          <h2>Your team can ship the variant.<br><em>Not just request it.</em></h2>
+          <p class="section-lede">The dashboard exposes only what you approve. Your client changes it, previews it, validates it, and downloads it — while brand rules stay locked.</p>
+
+          <ul class="feature-list">
+            <li><span>01</span><div><strong>Brand</strong><p>Colors, logo, theme presets. Lockable per client.</p></div></li>
+            <li><span>02</span><div><strong>Gameplay</strong><p>Speed, timer, moves, hero, skill, enemy HP.</p></div></li>
+            <li><span>03</span><div><strong>Audio</strong><p>BGM, SFX, volume. No external files required.</p></div></li>
+            <li><span>04</span><div><strong>CTA</strong><p>App Store + Google Play URLs. Runtime picks by device.</p></div></li>
+            <li><span>05</span><div><strong>Layout</strong><p>Drag the logo, HUD, hint, CTA, and RPG elements.</p></div></li>
+            <li><span>06</span><div><strong>Language</strong><p>EN / VI / ZH runtime labels. Add markets without a rebuild.</p></div></li>
+          </ul>
+
+          <a class="btn btn-primary" href="demo/?project=puzzle">Open the dashboard demo <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="dashboard-shot reveal">
+          <div class="browser">
+            <div class="browser-bar"><i></i><i></i><i></i><span>playable.studio / client-workspace</span></div>
+            <img src="assets/dashboard.png" alt="Playable Studio dashboard showing a puzzle playable preview, network readiness, and customization controls." loading="lazy">
+          </div>
+          <div class="shot-badge badge-one"><b>Client view</b><span>brand locked</span></div>
+          <div class="shot-badge badge-two"><b>4/5 ready</b><span>Meta needs ZIP</span></div>
+          <div class="shot-badge badge-three"><b>Export all</b><span>5 networks</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" id="process">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">How it works</p>
+            <h2>From brief to build<br><em>in one loop.</em></h2>
+          </div>
+          <p class="section-lede">A pilot is scoped before production. No surprise rebuilds, no mystery files.</p>
+        </div>
+
+        <div class="process-list">
+          <article class="process-step reveal"><span>01</span><div><h3>Brief</h3><p>Game link, genre, networks, markets, store URLs, and the one thing the playable must prove.</p></div></article>
+          <article class="process-step reveal"><span>02</span><div><h3>Hook</h3><p>One core interaction, two or three opening hooks, and an end-card direction. The shortest version wins.</p></div></article>
+          <article class="process-step reveal"><span>03</span><div><h3>Build</h3><p>Art, HTML5, network wrappers, and QA on low-end devices. One master build, not a pile of one-offs.</p></div></article>
+          <article class="process-step reveal"><span>04</span><div><h3>Validate</h3><p>Size, package, CTA hook, file count, orientation. The dashboard shows what passes before download.</p></div></article>
+          <article class="process-step reveal"><span>05</span><div><h3>Handover</h3><p>Source files, client workspace, variants, and export history. Your team can ship the next change.</p></div></article>
+        </div>
+
+        <div class="pilot-strip reveal">
+          <div><strong>Typical pilot</strong><span>1 concept · 2 hooks · 4 end cards · 5 languages · 2 networks</span></div>
+          <a class="btn btn-accent" href="#contact">Scope a pilot <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section why">
+      <div class="wrap">
+        <div class="section-intro reveal">
+          <p class="eyebrow">Why us</p>
+          <h2>Built for the way<br><em>UA teams actually test.</em></h2>
+        </div>
+        <div class="why-grid">
+          <article class="why-card reveal"><span class="why-mark">01</span><h3>Genre-native, not generic.</h3><p>Hyper needs speed. Puzzle needs a near-win. RPG needs a battle fantasy. We build for the genre, not a universal template.</p></article>
+          <article class="why-card reveal"><span class="why-mark">02</span><h3>Client-safe by design.</h3><p>Only approved fields are editable. Brand can be locked. Every change is logged. Your client cannot break the game.</p></article>
+          <article class="why-card reveal"><span class="why-mark">03</span><h3>Network-ready, not network-adjacent.</h3><p>Per-network packages, dual store URLs, correct CTA hooks, and validation before download.</p></article>
+          <article class="why-card reveal"><span class="why-mark">04</span><h3>Demo-first.</h3><p>No fake screenshots. Open three working builds, change them, export them, then decide if we fit.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section engagements" id="engagements">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Engagements</p>
+            <h2>Start with a pilot.<br><em>Scale what works.</em></h2>
+          </div>
+          <p class="section-lede">Three ways to work with us. Scope and quote confirmed before production.</p>
+        </div>
+
+        <div class="engagement-grid">
+          <article class="engagement-card reveal">
+            <span class="engagement-tag">Best first test</span>
+            <h3>Pilot sprint</h3>
+            <p>One concept, two opening hooks, four end cards, five languages, and builds for two networks.</p>
+            <ul><li>One master playable</li><li>Client workspace</li><li>Source files + export history</li><li>One revision round</li></ul>
+            <a class="text-link" href="#contact">Request scope <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="engagement-card featured reveal">
+            <span class="engagement-tag">Ongoing UA</span>
+            <h3>Creative partner</h3>
+            <p>A monthly variant batch for your live campaigns, with priority turnaround and a shared dashboard.</p>
+            <ul><li>Monthly hooks + end cards</li><li>Localization and resizes</li><li>Priority production queue</li><li>Performance review loop</li></ul>
+            <a class="text-link" href="#contact">Request scope <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="engagement-card reveal">
+            <span class="engagement-tag">Bring your build</span>
+            <h3>Dashboard only</h3>
+            <p>You have a playable build. We wire the manifest, client controls, validation, and network exports.</p>
+            <ul><li>Manifest + field schema</li><li>Client-safe customization</li><li>Network export adapters</li><li>White-label option</li></ul>
+            <a class="text-link" href="#contact">Request scope <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="wrap faq-grid">
+        <div class="faq-copy reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions,<br><em>answered.</em></h2>
+          <p class="section-lede">Still unsure? Play the demo first, then send the game link.</p>
+          <a class="btn btn-ghost" href="demo/?project=hyper">Play the demo <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="faq-list reveal">
+          <details><summary>Do you only make playable ads?</summary><p>Playable ads are the core. We also build branded minigames, WebAR, and Zalo/WeChat mini apps when the campaign needs a full experience.</p></details>
+          <details><summary>Can we use our own build?</summary><p>Yes. The build needs a small manifest that exposes approved fields. If it does not have one, we can add the customization layer or build from your assets.</p></details>
+          <details><summary>Do you support both app stores?</summary><p>Yes. Every CTA carries an App Store URL and a Google Play URL. The playable picks the right one from the device.</p></details>
+          <details><summary>Which ad networks do you support?</summary><p>AppLovin, Unity Ads, Google Ads, Mintegral, and Meta are the primary set. More networks can be added per project.</p></details>
+          <details><summary>Who owns the files?</summary><p>You do, under the project terms. We hand over source files, network packages, and the export history.</p></details>
+          <details><summary>How fast is a pilot?</summary><p>Scope and timeline are confirmed before production. The first playable draft is usually the fast part; network QA and localization are where the schedule is won.</p></details>
+          <details><summary>Can our client edit without a developer?</summary><p>Yes. They only see approved fields. Brand can be locked, changes are logged, and every export is validated per network.</p></details>
+          <details><summary>What do you need to quote?</summary><p>Game link, genre, networks, markets/languages, and your deadline. A rough hook idea helps, but it is not required.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy reveal">
+          <p class="eyebrow">Start a pilot</p>
+          <h2>Bring us your<br><em>next playable.</em></h2>
+          <p>Tell us the game, the networks, and the markets. We’ll reply with a scope, a timeline, and the first hook direction.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary btn-lg" href="https://zalo.me/0962020097" target="_blank" rel="noreferrer">Message on Zalo <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost btn-lg" href="https://duongttt.io.vn/#contact" target="_blank" rel="noreferrer">Other contact options</a>
+          </div>
+          <p class="contact-note">A useful first message: game link · genre · networks · markets · deadline.</p>
+        </div>
+        <div class="contact-card reveal">
+          <span class="contact-kicker">Pilot brief</span>
+          <div class="brief-row"><span>Game</span><strong>Store link + genre</strong></div>
+          <div class="brief-row"><span>Networks</span><strong>AppLovin, Unity, Google…</strong></div>
+          <div class="brief-row"><span>Markets</span><strong>Languages + regions</strong></div>
+          <div class="brief-row"><span>Deadline</span><strong>When it needs to be live</strong></div>
+          <div class="brief-foot">No pitch deck required. A playable link is better.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark small">P</span>
+        <div><strong>Playable Studio</strong><small>A playable-ad studio by Dương · duongttt.io.vn</small></div>
+      </div>
+      <div class="footer-links">
+        <a href="#work">Work</a><a href="#services">Services</a><a href="#dashboard">Dashboard</a><a href="#faq">FAQ</a><a href="demo/?project=hyper">Demo</a>
+      </div>
+      <div class="footer-meta"><span>Made in Vietnam</span><span>© 2026 Playable Studio</span></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
