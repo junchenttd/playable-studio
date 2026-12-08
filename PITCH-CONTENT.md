@@ -3,6 +3,7 @@
 **Live site:** https://junchenttd.github.io/playable-studio/
 **Short link:** https://is.gd/fTgyTe
 **Demo:** https://junchenttd.github.io/playable-studio/demo/
+**Single-file HTML:** https://junchenttd.github.io/playable-studio/playable-studio-pitch.html
 **Source:** https://github.com/junchenttd/playable-studio
 
 This file is the full copy of the pitch site, in page order. Edit `index.html` and this file together when the message changes.
@@ -208,6 +209,28 @@ Meta: Made in Vietnam · © 2026 Playable Studio
 
 ---
 
+## Single-file HTML (offline / email-friendly)
+
+`playable-studio-pitch.html` is the whole pitch site **plus the whole demo in one file**:
+
+- no external CSS, JS, fonts, or images — the screenshot is a base64 data URI
+- works from `file://`, a USB stick, or an email attachment
+- demo opens as an in-page overlay with a project switcher (Neon Runner / Pair Pop / Hero Siege)
+- demo is the real dashboard: editing, validation, per-network export, and downloads all work offline
+
+Rebuild after changing the site or demo:
+
+```bash
+cd playable-pitch
+./build-single-file.py
+```
+
+The script reads `index.html`, `styles.css`, `script.js`, `assets/dashboard.png`, and `demo/`, then rewrites demo links to overlay triggers and embeds the demo document as a JS string used for `iframe.srcdoc`.
+
+Size: ~466 KB. No network requests at all.
+
+---
+
 ## Where the copy lives
 
 | Layer | Path | Edit when |
@@ -217,6 +240,8 @@ Meta: Made in Vietnam · © 2026 Playable Studio
 | Interactions | `script.js` | Reveal, mobile menu, sample phone animation |
 | Dashboard screenshot | `assets/dashboard.png` | Dashboard UI changes |
 | Demo | `demo/` | Product behavior changes |
+| Single-file build | `build-single-file.py` | Site or demo changes |
+| Single-file output | `playable-studio-pitch.html` | Regenerate with the script |
 | This copy deck | `PITCH-CONTENT.md` | Keep in sync with `index.html` |
 
 Publish flow: edit → `git commit` → `git push` → GitHub Pages rebuilds in ~1 minute.
