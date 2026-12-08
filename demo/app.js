@@ -1717,7 +1717,9 @@ function init() {
     applyPayload(payload);
   } else {
     const params = new URLSearchParams(location.search);
-    const projectParam = params.get('project') || (location.hash.startsWith('#project=') ? location.hash.slice(9) : null);
+    const projectParam = params.get('project')
+      || (location.hash.startsWith('#project=') ? location.hash.slice(9) : null)
+      || (typeof window.__DEMO_PROJECT__ === 'string' ? window.__DEMO_PROJECT__ : null);
     if (projectParam && GENRES.includes(projectParam)) {
       state.genre = projectParam;
       const variant = state.variants[projectParam][state.activeVariant[projectParam]];
