@@ -92,7 +92,7 @@ Buttons: **Play demo** · **Start a pilot**
 
 **Eyebrow:** The client workspace
 **H2:** Your team can ship the variant. *Not just request it.*
-**Lede:** The dashboard exposes only what you approve, section by section. Your client changes it, previews it, validates it, and downloads it — while locked sections stay read-only.
+**Lede:** Start on a workspace overview, open a game, and compare version readiness before you touch a build. Your client edits only the sections you unlock, previews it, validates it, and downloads it.
 
 **Feature list:**
 
@@ -107,7 +107,7 @@ Buttons: **Play demo** · **Start a pilot**
 
 **Button:** Open the dashboard demo →
 
-**Image badges:** Section locks / client-safe controls · 4/5 ready / Meta needs ZIP · Export all / 5 networks
+**Image badges:** Section locks / client-safe controls · 5/5 ready / version checks · Export all / 5 networks
 
 ---
 
@@ -227,7 +227,7 @@ Rebuild after changing the site or demo:
 
 The scripts read `index.html`, `styles.css`, `script.js`, `assets/dashboard.png`, and `demo/`; the pitch build rewrites demo links to overlay triggers and embeds the demo document as a JS string used for `iframe.srcdoc`.
 
-Size: ~496 KB. No network requests at all.
+Size: ~544 KB. No network requests at all.
 
 ---
 

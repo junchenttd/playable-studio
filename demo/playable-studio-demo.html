@@ -109,6 +109,109 @@ a { color: inherit; }
 .icon-btn { width: 28px; height: 28px; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; color: var(--muted); display: grid; place-items: center; font-size: 15px; }
 .icon-btn:hover { color: var(--fg); border-color: var(--border-strong); }
 
+[hidden] { display: none !important; }
+
+/* ---------- crumbs ---------- */
+.crumbs { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--muted); min-width: 0; }
+.crumb-link { border: 0; background: transparent; color: var(--muted); font-size: 10px; padding: 2px 0; }
+.crumb-link:hover { color: var(--accent-ink); text-decoration: underline; }
+.crumb-current { color: var(--fg); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
+.crumb-sep { color: var(--border-strong); }
+
+/* ---------- overview / versions ---------- */
+.view { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.overview-view, .versions-view { padding-bottom: 8px; }
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 4px 2px 0; }
+.page-head h1 { margin: 1px 0 3px; font-family: var(--serif); font-size: 31px; line-height: 1.05; letter-spacing: -.02em; font-weight: 700; }
+.page-sub { margin: 0; font-size: 10px; color: var(--muted); }
+.eyebrow { margin: 0; font-size: 9px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent-ink); font-weight: 700; }
+.page-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.game-head { display: flex; align-items: center; gap: 12px; }
+.game-avatar { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; background: var(--accent); color: #fff; font-family: var(--serif); font-size: 24px; font-weight: 700; box-shadow: 0 8px 20px rgba(232, 93, 74, .2); flex: 0 0 auto; }
+
+.stat-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px; box-shadow: 0 4px 16px rgba(54, 44, 32, .035); display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.stat-card > span { font-size: 8px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+.stat-card b { font-family: var(--serif); font-size: 25px; line-height: 1.1; letter-spacing: -.02em; }
+.stat-card small { font-size: 8px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.overview-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 12px; align-items: start; }
+.games-panel, .side-panel { padding: 13px; }
+.games-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.game-card { border: 1px solid var(--border); border-radius: 13px; background: var(--surface); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; min-width: 0; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.game-card:hover, .game-card:focus-visible { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: 0 14px 32px rgba(54, 44, 32, .1); outline: 0; }
+.game-thumb { position: relative; min-height: 96px; padding: 9px 10px; display: flex; flex-direction: column; gap: 3px; background: radial-gradient(220px 130px at 85% 10%, color-mix(in srgb, var(--game-primary) 62%, transparent), transparent 70%), linear-gradient(145deg, var(--game-bg), color-mix(in srgb, var(--game-bg) 72%, var(--game-primary))); color: var(--game-text); overflow: hidden; }
+.game-thumb::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.18) .5px, transparent .5px); background-size: 14px 14px; opacity: .35; pointer-events: none; }
+.game-thumb-tag, .game-thumb-logo, .game-thumb-meta { position: relative; z-index: 1; }
+.game-thumb-tag { align-self: flex-start; font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 2px 6px; border-radius: 999px; background: rgba(0,0,0,.28); color: inherit; }
+.game-thumb-logo { margin-top: auto; font-family: var(--serif); font-size: 21px; font-weight: 700; letter-spacing: -.02em; text-shadow: 0 2px 12px rgba(0,0,0,.3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.game-thumb-meta { font-size: 8px; opacity: .72; }
+.game-card-body { padding: 9px 10px 10px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.game-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.game-card-head h3 { margin: 0; font-family: var(--serif); font-size: 15px; line-height: 1.1; }
+.game-card-sub { margin: 0; font-size: 8px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.game-readiness { display: flex; align-items: center; gap: 5px; font-size: 9px; color: var(--muted); }
+.game-readiness b { color: var(--fg); font-size: 10px; }
+.readiness-dots { display: inline-flex; align-items: center; gap: 3px; }
+.rdot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: var(--border-strong); }
+.rdot.pass { background: var(--success); }
+.rdot.warn { background: var(--warning); }
+.rdot.fail { background: var(--error); }
+.game-issue { font-size: 8px; line-height: 1.35; color: var(--warning); background: var(--warning-soft); border-radius: 6px; padding: 4px 6px; min-height: 20px; }
+.game-issue.ok { color: var(--success); background: var(--success-soft); }
+.game-open { margin-top: auto; font-size: 9px; font-weight: 700; color: var(--accent-ink); }
+
+.side-panel .panel-head { margin-bottom: 8px; }
+.side-panel .panel-head h2 { font-size: 15px; }
+.activity-feed { display: flex; flex-direction: column; gap: 2px; }
+.feed-item { display: flex; gap: 7px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.feed-item:last-child { border-bottom: 0; }
+.feed-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 4px; flex: 0 0 auto; }
+.feed-item > div { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.feed-item b { font-size: 9px; }
+.feed-item span { font-size: 9px; color: var(--muted); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.feed-item small { font-size: 8px; color: var(--border-strong); }
+.empty-state { font-size: 9px; color: var(--muted); padding: 8px 0; }
+.quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.quick-action { text-align: left; border: 1px solid var(--border); background: var(--surface-2); border-radius: 9px; padding: 7px 8px; display: flex; flex-direction: column; gap: 2px; transition: .15s ease; }
+.quick-action:hover { border-color: var(--accent); background: var(--accent-soft); }
+.quick-action b { font-size: 9px; }
+.quick-action span { font-size: 8px; color: var(--muted); line-height: 1.3; }
+
+.version-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.version-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 13px; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.version-card.active { border-color: var(--accent); box-shadow: 0 12px 34px rgba(232, 93, 74, .1); }
+.version-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.version-card-head h3 { margin: 0 0 2px; font-family: var(--serif); font-size: 17px; letter-spacing: -.01em; }
+.version-card-head p { margin: 0; font-size: 9px; color: var(--muted); line-height: 1.4; }
+.status-badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 3px 7px; font-size: 8px; font-weight: 700; letter-spacing: .03em; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; }
+.status-badge.published { background: var(--success-soft); color: var(--success); border-color: transparent; }
+.status-badge.testing { background: var(--warning-soft); color: var(--warning); border-color: transparent; }
+.status-badge.draft { background: var(--surface-2); color: var(--muted); }
+.status-select { border: 1px solid var(--border); background: var(--surface-2); color: var(--fg); border-radius: 999px; padding: 3px 7px; font-size: 8px; font-weight: 700; outline: 0; }
+.status-select.published { background: var(--success-soft); color: var(--success); border-color: transparent; }
+.status-select.testing { background: var(--warning-soft); color: var(--warning); border-color: transparent; }
+.status-select.draft { background: var(--surface-2); color: var(--muted); }
+.version-meta { display: flex; flex-wrap: wrap; gap: 4px 9px; font-size: 8px; color: var(--muted); }
+.version-meta span + span::before { content: "·"; margin-right: 9px; color: var(--border-strong); }
+.version-readiness { border: 1px solid var(--border); background: var(--surface-2); border-radius: 9px; padding: 7px 8px; display: flex; flex-direction: column; gap: 6px; }
+.version-readiness-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 9px; color: var(--muted); }
+.version-readiness-top b { color: var(--fg); font-size: 10px; }
+.text-error { color: var(--error); }
+.net-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.net-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 8px; padding: 2px 6px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
+.net-chip::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--border-strong); }
+.net-chip.pass::before { background: var(--success); }
+.net-chip.warn::before { background: var(--warning); }
+.net-chip.fail::before { background: var(--error); }
+.version-issues { display: flex; flex-wrap: wrap; gap: 4px; font-size: 8px; color: var(--warning); }
+.version-issues span { background: var(--warning-soft); border-radius: 5px; padding: 3px 5px; }
+.version-issues.ok { color: var(--success); }
+.version-issues.ok span { background: var(--success-soft); }
+.version-actions { display: flex; align-items: center; gap: 6px; margin-top: auto; }
+.current-tag { margin-left: auto; font-size: 8px; font-weight: 700; color: var(--accent-ink); text-transform: uppercase; letter-spacing: .06em; }
+.stage-back { font-size: 9px; margin-right: 2px; }
+
 /* ---------- workspace ---------- */
 .workspace { display: grid; grid-template-columns: 270px minmax(0, 1fr) 330px; gap: 12px; align-items: start; flex: 1; }
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -333,6 +436,50 @@ body.role-client .upload { opacity: .55; pointer-events: none; }
   .stage-title strong { white-space: nowrap; }
 }
 
+@media (max-width: 1180px) {
+  .overview-grid { grid-template-columns: minmax(0, 1fr) 300px; }
+  .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 980px) {
+  .overview-grid { grid-template-columns: 1fr; }
+  .games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .version-grid { grid-template-columns: 1fr 1fr; }
+  .page-head h1 { font-size: 27px; }
+}
+@media (max-width: 680px) {
+  .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .games-grid, .version-grid { grid-template-columns: 1fr; }
+  .page-head { flex-direction: column; align-items: flex-start; gap: 9px; }
+  .page-actions { width: 100%; }
+  .page-actions .btn { flex: 1; }
+  .quick-actions { grid-template-columns: 1fr; }
+  .stat-card b { font-size: 22px; }
+}
+.network-summary { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.network-summary-row { display: flex; align-items: center; gap: 5px; padding: 5px 6px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-2); font-size: 8px; color: var(--muted); min-width: 0; }
+.network-summary-row span:nth-child(2) { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.network-summary-row b { color: var(--fg); font-size: 8px; }
+.loop-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 4px 6px; }
+.loop-step { display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px; border-right: 1px solid var(--border); }
+.loop-step:last-child { border-right: 0; }
+.loop-step > span { font-family: var(--serif); font-size: 17px; color: var(--accent); line-height: 1; }
+.loop-step > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.loop-step b { font-size: 10px; }
+.loop-step small { font-size: 8px; color: var(--muted); line-height: 1.4; }
+
+@media (max-width: 980px) {
+  .network-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .loop-strip { grid-template-columns: 1fr 1fr; }
+  .loop-step:nth-child(2) { border-right: 0; }
+  .loop-step:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+}
+@media (max-width: 680px) {
+  .network-summary { grid-template-columns: 1fr 1fr; }
+  .loop-strip { grid-template-columns: 1fr; }
+  .loop-step { border-right: 0; border-bottom: 1px solid var(--border); }
+  .loop-step:last-child { border-bottom: 0; }
+}
+
 </style>
 </head>
 <body>
@@ -344,7 +491,8 @@ body.role-client .upload { opacity: .55; pointer-events: none; }
       </a>
 
       <div class="topbar-center">
-        <label class="project-picker">
+        <nav class="crumbs" id="crumbs" hidden></nav>
+        <label class="project-picker" id="projectPicker">
           <span>Project</span>
           <select id="projectSelect">
             <option value="hyper">Neon Runner</option>
@@ -360,12 +508,78 @@ body.role-client .upload { opacity: .55; pointer-events: none; }
           <button data-role="agency" class="active">Agency</button>
           <button data-role="client">Client</button>
         </div>
+        <button class="btn btn-ghost" id="saveBtn">Save</button>
         <button class="btn btn-ghost" id="shareBtn">Share</button>
         <button class="btn btn-ghost agency-only" id="resetBtn">Reset</button>
       </div>
     </header>
 
-    <main class="workspace">
+    <main class="view overview-view" id="overviewView">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">Workspace overview</p>
+          <h1>Three games. One build loop.</h1>
+          <p class="page-sub" id="overviewSub">Playable ads for hyper-casual, puzzle, and RPG teams.</p>
+        </div>
+        <div class="page-actions agency-only">
+          <button class="btn btn-ghost" id="overviewNewVariant">+ New variant</button>
+          <button class="btn btn-primary" id="overviewNewVersion">+ New version</button>
+        </div>
+      </header>
+
+      <div class="stat-row" id="overviewStats"></div>
+
+      <div class="overview-grid">
+        <section class="panel games-panel">
+          <div class="panel-head"><h2>Games</h2><span class="muted" id="gamesMeta">3 projects</span></div>
+          <div class="games-grid" id="gameGrid"></div>
+          <div class="section-head"><h3>Network checks</h3><span class="muted">all versions</span></div>
+          <div class="network-summary" id="overviewNetworks"></div>
+        </section>
+
+        <aside class="panel side-panel">
+          <div class="panel-head"><h2>Recent activity</h2><span class="pill pill-ok">Live</span></div>
+          <div class="activity-feed" id="overviewActivity"></div>
+          <div class="divider"></div>
+          <div class="panel-head"><h2>Quick actions</h2></div>
+          <div class="quick-actions">
+            <button class="quick-action" data-action="open-workspace"><b>Open workspace</b><span>Continue the active version</span></button>
+            <button class="quick-action" data-action="validate-all"><b>Validate all</b><span>Check every version</span></button>
+            <button class="quick-action" data-action="overview-exports"><b>Exports</b><span id="overviewExportCount">0 files</span></button>
+            <button class="quick-action agency-only" data-action="overview-versions"><b>Versions</b><span>Manage readiness</span></button>
+          </div>
+        </aside>
+      </div>
+
+      <section class="loop-strip panel">
+        <div class="loop-step"><span>01</span><div><b>Master build</b><small>Upload one ZIP or single HTML with a manifest.</small></div></div>
+        <div class="loop-step"><span>02</span><div><b>Safe customize</b><small>Client edits only the sections you unlock.</small></div></div>
+        <div class="loop-step"><span>03</span><div><b>Validate</b><small>Size, package, CTA and network rules before export.</small></div></div>
+        <div class="loop-step"><span>04</span><div><b>Export</b><small>Network-ready packages and a full ZIP in one click.</small></div></div>
+      </section>
+    </main>
+
+    <main class="view versions-view" id="versionsView" hidden>
+      <header class="page-head">
+        <div class="game-head">
+          <span class="game-avatar" id="versionGameAvatar">P</span>
+          <div>
+            <p class="eyebrow" id="versionGameLabel">Puzzle</p>
+            <h1 id="versionGameName">Pair Pop</h1>
+            <p class="page-sub" id="versionGameSub">2 versions · 3 variants</p>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-ghost" id="versionsBackBtn">← Overview</button>
+          <button class="btn btn-primary agency-only" id="newVersionBtn">+ New version</button>
+        </div>
+      </header>
+
+      <div class="stat-row" id="versionStats"></div>
+      <div class="version-grid" id="versionGrid"></div>
+    </main>
+
+    <main class="workspace" id="workspaceView" hidden>
       <aside class="panel build-panel">
         <div class="panel-head">
           <h2>Build</h2>
@@ -398,7 +612,7 @@ body.role-client .upload { opacity: .55; pointer-events: none; }
 
       <section class="stage-panel">
         <div class="stage-head">
-          <div class="stage-title"><span class="live-dot"></span><strong id="stageTitle">Neon Runner</strong><span class="pill agency-only" id="stageGenre">Hyper</span><span class="muted" id="stageSub">390 × 844 · HTML5</span></div>
+          <div class="stage-title"><button class="link-btn stage-back" id="backVersionsBtn">← Versions</button><span class="pill" id="stageVersion">v1.1 · Hook test</span><strong id="stageTitle">Neon Runner</strong><span class="pill agency-only" id="stageGenre">Hyper</span><span class="muted" id="stageSub">390 × 844 · HTML5</span></div>
           <div class="stage-actions">
             <button class="icon-btn" id="reloadBtn" title="Reload preview">↻</button>
             <button class="icon-btn" id="fullscreenBtn" title="Open fullscreen">⤢</button>
@@ -434,7 +648,7 @@ body.role-client .upload { opacity: .55; pointer-events: none; }
       </aside>
     </main>
 
-    <footer class="bottombar">
+    <footer class="bottombar" id="bottombar">
       <div class="readiness">
         <div class="readiness-top"><strong id="readinessText">5/5 ready</strong><span class="muted" id="sizeText">0.4 MB estimated</span></div>
         <div class="progress"><span id="progressBar"></span></div>
@@ -557,6 +771,12 @@ const ACCESS_ITEMS = [
 ];
 
 const defaultAccess = () => ({ brand: true, gameplay: true, audio: true, cta: true, layout: true, language: true });
+
+const VERSION_STATUS = {
+  published: { label: 'Published', pill: 'pill-ok' },
+  testing: { label: 'Testing', pill: 'pill-warn' },
+  draft: { label: 'Draft', pill: '' }
+};
 
 const LAYOUT_ELEMENTS = {
   hyper: [
@@ -1375,11 +1595,13 @@ function padHTML(html, targetMB) {
   return html.replace('</body>', pad + '</body>');
 }
 
+function sizeFor(build, cfg) {
+  const cfgBytes = new Blob([JSON.stringify(cfg || {})]).size;
+  return (Number(build && build.baseMB) || 0) + (build && build.heavy ? 3.2 : 0) + cfgBytes / 1048576;
+}
+
 function estimateSizeMB() {
-  const build = currentBuild();
-  const cfg = state.configs[state.genre];
-  const cfgBytes = new Blob([JSON.stringify(cfg)]).size;
-  return build.baseMB + (build.heavy ? 3.2 : 0) + cfgBytes / 1048576;
+  return sizeFor(currentBuild(), currentCfg());
 }
 
 function networkStatus(net, sizeMB) {
@@ -1389,6 +1611,27 @@ function networkStatus(net, sizeMB) {
     return 'fail';
   }
   return sizeMB <= net.limit ? 'pass' : 'fail';
+}
+
+function versionReadiness(version) {
+  const cfg = version.cfg || {};
+  const build = version.build || { baseMB: 0, heavy: false };
+  const sizeMB = sizeFor(build, cfg);
+  const results = NETWORKS.map((net) => ({ net, status: networkStatus(net, sizeMB) }));
+  const pass = results.filter((r) => r.status === 'pass').length;
+  const warn = results.filter((r) => r.status === 'warn').length;
+  const fail = results.filter((r) => r.status === 'fail').length;
+  const cta = cfg.cta || {};
+  const ctaOk = /^https?:\/\//.test(cta.iosUrl || '') && /^https?:\/\//.test(cta.androidUrl || '');
+  const issues = [];
+  results.forEach(({ net, status }) => {
+    if (status === 'warn') issues.push(net.id === 'meta' ? 'Meta needs ZIP' : `${net.name} warning`);
+    if (status === 'fail') issues.push(`${net.name} over ${net.limit} MB`);
+  });
+  if (!ctaOk) issues.push('Store URLs incomplete');
+  if (!version.variants || !version.variants.length) issues.push('No variants');
+  if (build.heavy) issues.push('Heavy assets +3.2 MB');
+  return { sizeMB, results, pass, warn, fail, ctaOk, issues };
 }
 
 /* ------------------------------------------------------------------ */
@@ -1541,27 +1784,85 @@ async function buildNetworkPackage(net, opts = {}) {
 /* State                                                               */
 /* ------------------------------------------------------------------ */
 
-function defaultVariants() {
+function defaultVersions() {
+  const now = Date.now();
   const out = {};
   GENRES.forEach((g) => {
-    out[g] = [{ name: 'v1.4 · Hook A', cfg: deepClone(DEFAULT_CONFIGS[g]) }];
+    const base = deepClone(DEFAULT_CONFIGS[g]);
+    const altA = deepClone(base);
+    const altB = deepClone(base);
+    if (g === 'hyper') {
+      altA.gameplay.speed = 1.05;
+      altB.gameplay.target = 20;
+    }
+    if (g === 'puzzle') {
+      altA.cta.text = 'Try it free';
+      altB.gameplay.timer = 30;
+    }
+    if (g === 'rpg') {
+      altA.cta.text = 'Summon free';
+      altB.gameplay.enemyHp = 90;
+    }
+    const build = { ...SAMPLE_BUILDS[g], heavy: false };
+    out[g] = [
+      {
+        id: 'v1.0',
+        name: 'v1.0 · Launch',
+        status: 'published',
+        notes: 'Master build approved for the first network run.',
+        updated: now - 72 * 3600e3,
+        build: { ...build },
+        cfg: deepClone(base),
+        variants: [{ name: 'v1.0 · Hook A', cfg: deepClone(base) }],
+        activeVariant: 0
+      },
+      {
+        id: 'v1.1',
+        name: 'v1.1 · Hook test',
+        status: 'testing',
+        notes: g === 'rpg'
+          ? 'Shorter battle and new summon copy.'
+          : (g === 'puzzle' ? 'CTA and timer test for paid social.' : 'Speed and target test for the second hook.'),
+        updated: now - 2 * 3600e3,
+        build: { ...build },
+        cfg: deepClone(altA),
+        variants: [
+          { name: 'v1.1 · Hook A', cfg: deepClone(altA) },
+          { name: 'v1.1 · Hook B', cfg: deepClone(altB) }
+        ],
+        activeVariant: 0
+      }
+    ];
   });
   return out;
 }
 
 function defaultState() {
+  const versions = defaultVersions();
+  const activeVersion = {};
+  const configs = {};
+  const builds = {};
+  const variants = {};
+  const activeVariant = {};
+  GENRES.forEach((g) => {
+    const v = versions[g][1];
+    activeVersion[g] = v.id;
+    configs[g] = deepClone(v.cfg);
+    builds[g] = { ...v.build };
+    variants[g] = deepClone(v.variants);
+    activeVariant[g] = v.activeVariant || 0;
+  });
   return {
+    view: 'overview',
     genre: 'hyper',
     role: 'agency',
     tab: 'brand',
-    configs: deepClone(DEFAULT_CONFIGS),
-    builds: {
-      hyper: { ...SAMPLE_BUILDS.hyper, heavy: false },
-      puzzle: { ...SAMPLE_BUILDS.puzzle, heavy: false },
-      rpg: { ...SAMPLE_BUILDS.rpg, heavy: false }
-    },
-    variants: defaultVariants(),
-    activeVariant: { hyper: 0, puzzle: 0, rpg: 0 },
+    versions,
+    activeVersion,
+    configs,
+    builds,
+    variants,
+    activeVariant,
     access: defaultAccess(),
     previewPlatform: 'auto',
     layoutEdit: false,
@@ -1581,16 +1882,96 @@ function currentBuild() { return state.builds[state.genre]; }
 function currentCfg() { return state.configs[state.genre]; }
 function currentVariant() { return state.variants[state.genre][state.activeVariant[state.genre]]; }
 
+function currentVersion() {
+  const list = state.versions[state.genre] || [];
+  return list.find((v) => v.id === state.activeVersion[state.genre]) || list[0] || null;
+}
+
+function loadVersionForGenre(genre, id) {
+  const list = state.versions[genre] || [];
+  const version = list.find((v) => v.id === id) || list[0];
+  if (!version) return;
+  const variants = version.variants && version.variants.length
+    ? version.variants
+    : [{ name: version.name, cfg: version.cfg }];
+  const index = clamp(Number(version.activeVariant) || 0, 0, variants.length - 1);
+  state.activeVersion[genre] = version.id;
+  state.activeVariant[genre] = index;
+  state.variants[genre] = deepClone(variants);
+  state.configs[genre] = deepClone(variants[index].cfg || version.cfg);
+  state.builds[genre] = { ...version.build };
+}
+
+function syncActiveVersion() {
+  const version = currentVersion();
+  if (!version) return;
+  saveActiveVariant();
+  version.cfg = deepClone(currentCfg());
+  version.build = { ...currentBuild() };
+  version.variants = deepClone(state.variants[state.genre]);
+  version.activeVariant = state.activeVariant[state.genre];
+  version.updated = Date.now();
+}
+
+function versionNumber(version) {
+  const raw = String((version && (version.id || version.name)) || '0').replace(/^v/, '').split(' ')[0];
+  const n = parseFloat(raw);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function nextVersionId(list) {
+  const max = Math.max(0, ...list.map(versionNumber));
+  return `v${(max + 0.1).toFixed(1)}`;
+}
+
+function timeAgo(ts) {
+  if (!ts) return 'just now';
+  const seconds = Math.max(1, Math.floor((Date.now() - ts) / 1000));
+  if (seconds < 60) return 'just now';
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  return `${days}d ago`;
+}
+
 /* ------------------------------------------------------------------ */
 /* DOM refs                                                            */
 /* ------------------------------------------------------------------ */
 
 const refs = {
+  crumbs: $('#crumbs'),
+  projectPicker: $('#projectPicker'),
   projectSelect: $('#projectSelect'),
   variantChips: $('#variantChips'),
   roleToggle: $('#roleToggle'),
+  saveBtn: $('#saveBtn'),
   shareBtn: $('#shareBtn'),
   resetBtn: $('#resetBtn'),
+  overviewView: $('#overviewView'),
+  versionsView: $('#versionsView'),
+  workspaceView: $('#workspaceView'),
+  bottombar: $('#bottombar'),
+  overviewStats: $('#overviewStats'),
+  overviewSub: $('#overviewSub'),
+  overviewActivity: $('#overviewActivity'),
+  overviewNetworks: $('#overviewNetworks'),
+  overviewExportCount: $('#overviewExportCount'),
+  overviewNewVariant: $('#overviewNewVariant'),
+  overviewNewVersion: $('#overviewNewVersion'),
+  gameGrid: $('#gameGrid'),
+  gamesMeta: $('#gamesMeta'),
+  versionStats: $('#versionStats'),
+  versionGrid: $('#versionGrid'),
+  versionGameName: $('#versionGameName'),
+  versionGameLabel: $('#versionGameLabel'),
+  versionGameSub: $('#versionGameSub'),
+  versionGameAvatar: $('#versionGameAvatar'),
+  versionsBackBtn: $('#versionsBackBtn'),
+  newVersionBtn: $('#newVersionBtn'),
+  stageVersion: $('#stageVersion'),
+  backVersionsBtn: $('#backVersionsBtn'),
   uploadLabel: $('#uploadLabel'),
   buildFile: $('#buildFile'),
   buildMeta: $('#buildMeta'),
@@ -1635,10 +2016,9 @@ function encodeState() {
   const payload = {
     genre: state.genre,
     role: state.role,
-    configs: state.configs,
-    builds: state.builds,
-    variants: state.variants,
-    activeVariant: state.activeVariant,
+    view: state.view,
+    versions: state.versions,
+    activeVersion: state.activeVersion,
     access: state.access,
     previewPlatform: state.previewPlatform
   };
@@ -1650,7 +2030,7 @@ function decodeState(hash) {
   try {
     const raw = decodeURIComponent(escape(atob(hash.slice(3))));
     const payload = JSON.parse(raw);
-    if (!payload || !payload.configs || !payload.genre) return null;
+    if (!payload || (!payload.configs && !payload.versions) || !payload.genre) return null;
     return payload;
   } catch (e) { return null; }
 }
@@ -1659,18 +2039,45 @@ function applyPayload(payload) {
   state = defaultState();
   state.genre = GENRES.includes(payload.genre) ? payload.genre : 'hyper';
   state.role = payload.role === 'client' ? 'client' : 'agency';
-  if (payload.configs) {
+  state.view = ['overview', 'versions', 'workspace'].includes(payload.view) ? payload.view : 'workspace';
+
+  if (payload.versions && typeof payload.versions === 'object') {
     GENRES.forEach((g) => {
-      if (payload.configs[g]) state.configs[g] = Object.assign(deepClone(DEFAULT_CONFIGS[g]), payload.configs[g]);
+      if (Array.isArray(payload.versions[g]) && payload.versions[g].length) {
+        state.versions[g] = deepClone(payload.versions[g]);
+      }
     });
   }
-  if (payload.builds) {
+  if (payload.activeVersion) {
     GENRES.forEach((g) => {
-      if (payload.builds[g]) state.builds[g] = Object.assign({ ...SAMPLE_BUILDS[g], heavy: false }, payload.builds[g]);
+      if (typeof payload.activeVersion[g] === 'string') state.activeVersion[g] = payload.activeVersion[g];
     });
   }
-  if (payload.variants) state.variants = payload.variants;
-  if (payload.activeVariant) state.activeVariant = Object.assign({ hyper: 0, puzzle: 0, rpg: 0 }, payload.activeVariant);
+  GENRES.forEach((g) => {
+    const list = state.versions[g] || [];
+    if (!list.some((v) => v.id === state.activeVersion[g])) {
+      state.activeVersion[g] = list[list.length - 1].id;
+    }
+  });
+
+  if (payload.versions) {
+    loadVersionForGenre(state.genre, state.activeVersion[state.genre]);
+  } else {
+    if (payload.configs) {
+      GENRES.forEach((g) => {
+        if (payload.configs[g]) state.configs[g] = Object.assign(deepClone(DEFAULT_CONFIGS[g]), payload.configs[g]);
+      });
+    }
+    if (payload.builds) {
+      GENRES.forEach((g) => {
+        if (payload.builds[g]) state.builds[g] = Object.assign({ ...SAMPLE_BUILDS[g], heavy: false }, payload.builds[g]);
+      });
+    }
+    if (payload.variants) state.variants = payload.variants;
+    if (payload.activeVariant) state.activeVariant = Object.assign({ hyper: 0, puzzle: 0, rpg: 0 }, payload.activeVariant);
+    syncActiveVersion();
+  }
+
   const incoming = payload.access && typeof payload.access === 'object' ? payload.access : {};
   ACCESS_ITEMS.forEach(({ key }) => {
     if (typeof incoming[key] === 'boolean') state.access[key] = incoming[key];
@@ -1689,6 +2096,7 @@ function pushAudit(action, detail) {
   state.audit.unshift({ action, detail, time: nowTime() });
   state.audit = state.audit.slice(0, 12);
   renderAudit();
+  if (state.view === 'overview') renderOverview();
 }
 
 function renderAudit() {
@@ -1729,8 +2137,25 @@ function renderEventLog() {
 /* Render: topbar / genre / build / variants                           */
 /* ------------------------------------------------------------------ */
 
+function crumbsHtml() {
+  const project = PROJECTS[state.genre];
+  const version = currentVersion();
+  const link = (label, view) => `<button class="crumb-link" data-nav="${view}">${esc(label)}</button>`;
+  if (state.view === 'overview') return '<span class="crumb-current">Workspace / Overview</span>';
+  if (state.view === 'versions') {
+    return `${link('Overview', 'overview')}<span class="crumb-sep">/</span><span class="crumb-current">${esc(project.name)}</span>`;
+  }
+  return `${link('Overview', 'overview')}<span class="crumb-sep">/</span>${link(project.name, 'versions')}<span class="crumb-sep">/</span><span class="crumb-current">${esc(version ? version.name : '—')}</span>`;
+}
+
 function renderTopbar() {
+  const isWorkspace = state.view === 'workspace';
   refs.projectSelect.value = state.genre;
+  refs.crumbs.hidden = isWorkspace;
+  refs.projectPicker.hidden = !isWorkspace;
+  refs.variantChips.hidden = !isWorkspace;
+  refs.saveBtn.hidden = !isWorkspace;
+  if (!isWorkspace) refs.crumbs.innerHTML = crumbsHtml();
   $$('#roleToggle button').forEach((b) => b.classList.toggle('active', b.dataset.role === state.role));
   const lockedCount = ACCESS_ITEMS.filter(({ key }) => !state.access[key]).length;
   refs.rolePill.textContent = state.role === 'agency' ? 'Agency' : (lockedCount ? `Client · ${lockedCount} locked` : 'Client');
@@ -1758,9 +2183,12 @@ function renderCustomTabs() {
 
 function renderProjectHeader() {
   const project = PROJECTS[state.genre];
+  const version = currentVersion();
   refs.stageTitle.textContent = project.name;
   refs.stageGenre.textContent = project.label;
   refs.stageSub.textContent = '390 × 844 · HTML5';
+  refs.stageVersion.textContent = version ? version.name : '—';
+  refs.stageVersion.title = version ? `${VERSION_STATUS[version.status] ? VERSION_STATUS[version.status].label : 'Draft'} · ${version.notes || ''}` : '';
   refs.projectSelect.value = state.genre;
   refs.projectSelect.disabled = state.role === 'client';
 }
@@ -1988,12 +2416,12 @@ function saveActiveVariant() {
 
 function switchGenre(genre) {
   if (!GENRES.includes(genre) || genre === state.genre) return;
-  saveActiveVariant();
+  syncActiveVersion();
   state.genre = genre;
+  loadVersionForGenre(genre, state.activeVersion[genre]);
+  state.view = 'workspace';
   state.tab = 'brand';
   state.layoutEdit = false;
-  const v = currentVariant();
-  if (v) state.configs[genre] = deepClone(v.cfg);
   state.events = [];
   renderAll();
   pushAudit('Project switched', PROJECTS[genre].name);
@@ -2019,10 +2447,14 @@ function setRole(role) {
   state.role = role === 'client' ? 'client' : 'agency';
   if (state.role === 'client' && state.tab === 'access') state.tab = 'brand';
   if (state.role === 'client' && !state.access.layout) state.layoutEdit = false;
-  renderTopbar();
-  renderProjectHeader();
-  renderCustomTabs();
-  renderCustomPanel();
+  if (state.view !== 'workspace') {
+    renderAll();
+  } else {
+    renderTopbar();
+    renderProjectHeader();
+    renderCustomTabs();
+    renderCustomPanel();
+  }
   pushAudit('Role switched', state.role);
   showToast(state.role === 'client' ? 'Client view: agency access rules apply' : 'Agency view: full controls');
 }
@@ -2031,11 +2463,18 @@ function addVariant() {
   if (state.role === 'client') return;
   saveActiveVariant();
   const list = state.variants[state.genre];
+  const version = currentVersion();
+  const prefix = version ? version.id : 'v1.0';
   const next = list.length + 1;
-  list.push({ name: `v1.${next} · Variant ${String.fromCharCode(64 + next)}`, cfg: deepClone(currentCfg()) });
+  list.push({ name: `${prefix} · Variant ${String.fromCharCode(64 + next)}`, cfg: deepClone(currentCfg()) });
   state.activeVariant[state.genre] = list.length - 1;
-  renderTopbar();
-  renderVariantList();
+  syncActiveVersion();
+  if (state.view === 'workspace') {
+    renderTopbar();
+    renderVariantList();
+  } else {
+    renderAll();
+  }
   pushAudit('Variant created', list[list.length - 1].name);
   showToast('Variant created from current build');
 }
@@ -2053,7 +2492,7 @@ function switchVariant(index) {
 async function exportNetwork(netId) {
   const net = NETWORKS.find((n) => n.id === netId);
   if (!net) return;
-  saveActiveVariant();
+  syncActiveVersion();
   const pkg = await buildNetworkPackage(net, { pad: true });
   downloadBlob(pkg.blob, pkg.filename);
   state.exports.unshift({ network: net.name, filename: pkg.filename, sizeMB: pkg.sizeMB, time: nowTime() });
@@ -2065,7 +2504,7 @@ async function exportNetwork(netId) {
 }
 
 async function exportAll() {
-  saveActiveVariant();
+  syncActiveVersion();
   const files = [];
   for (const net of NETWORKS) {
     const pkg = await buildNetworkPackage(net, { pad: false });
@@ -2223,8 +2662,289 @@ function handleUpload(file) {
   b.heavy = mb > 2;
   renderBuildPanel();
   renderValidation();
+  syncActiveVersion();
   pushAudit('Build uploaded', `${file.name} · ${formatMB(mb)}`);
   showToast('Build metadata loaded — demo runtime stays active');
+}
+
+/* ------------------------------------------------------------------ */
+/* Overview / versions                                                 */
+/* ------------------------------------------------------------------ */
+
+function readinessDots(results) {
+  return results.map(({ net, status }) =>
+    `<span class="rdot ${status}" title="${escAttr(net.name)} · ${status}"></span>`
+  ).join('');
+}
+
+function statusBadge(status) {
+  const meta = VERSION_STATUS[status] || VERSION_STATUS.draft;
+  return `<span class="status-badge ${status}">${meta.label}</span>`;
+}
+
+function allVersionEntries() {
+  const out = [];
+  GENRES.forEach((genre) => {
+    (state.versions[genre] || []).forEach((version) => out.push({ genre, version }));
+  });
+  return out;
+}
+
+function overviewStatsHtml(entries) {
+  const totalVariants = entries.reduce((n, e) => n + ((e.version.variants || []).length), 0);
+  const readiness = entries.reduce((acc, e) => {
+    const r = versionReadiness(e.version);
+    acc.pass += r.pass;
+    acc.warn += r.warn;
+    acc.fail += r.fail;
+    acc.total += r.results.length;
+    return acc;
+  }, { pass: 0, warn: 0, fail: 0, total: 0 });
+  const testing = entries.filter((e) => e.version.status === 'testing').length;
+  return [
+    { label: 'Games', value: GENRES.length, sub: 'in the workspace' },
+    { label: 'Versions', value: entries.length, sub: `${testing} testing` },
+    { label: 'Variants', value: totalVariants, sub: 'across versions' },
+    { label: 'Network ready', value: `${readiness.pass}/${readiness.total}`, sub: readiness.fail ? `${readiness.fail} blocked` : (readiness.warn ? `${readiness.warn} warning${readiness.warn === 1 ? '' : 's'}` : 'all checks pass') },
+    { label: 'Exports', value: state.exports.length, sub: 'this session' }
+  ].map((s) => `<div class="stat-card"><span>${s.label}</span><b>${s.value}</b><small>${esc(s.sub)}</small></div>`).join('');
+}
+
+function gameCardHtml(genre) {
+  const versions = state.versions[genre] || [];
+  const active = versions.find((v) => v.id === state.activeVersion[genre]) || versions[0];
+  if (!active) return '';
+  const r = versionReadiness(active);
+  const variants = versions.reduce((n, v) => n + ((v.variants || []).length), 0);
+  const brand = (active.cfg && active.cfg.brand) || DEFAULT_CONFIGS[genre].brand;
+  const style = `--game-primary:${escAttr(brand.primary)};--game-bg:${escAttr(brand.bg)};--game-text:${escAttr(brand.text)};`;
+  return `<article class="game-card" data-game="${genre}" tabindex="0" role="button" aria-label="Open ${escAttr(PROJECTS[genre].name)} versions">
+    <div class="game-thumb" style="${style}">
+      <span class="game-thumb-tag">${esc(PROJECTS[genre].label)}</span>
+      <span class="game-thumb-logo">${esc(brand.logo || PROJECTS[genre].name)}</span>
+      <span class="game-thumb-meta">${versions.length} versions · ${variants} variants</span>
+    </div>
+    <div class="game-card-body">
+      <div class="game-card-head">
+        <h3>${esc(PROJECTS[genre].name)}</h3>
+        ${statusBadge(active.status)}
+      </div>
+      <p class="game-card-sub">Updated ${timeAgo(active.updated)} · ${esc(active.name)}</p>
+      <div class="game-readiness">
+        <span class="readiness-dots">${readinessDots(r.results)}</span>
+        <b>${r.pass}/${NETWORKS.length}</b><span>ready</span>
+      </div>
+      <div class="game-issue ${r.issues.length ? '' : 'ok'}">${r.issues.length ? esc(r.issues[0]) + (r.issues.length > 1 ? ` +${r.issues.length - 1}` : '') : 'No blockers'}</div>
+      <span class="game-open">Versions <span aria-hidden="true">→</span></span>
+    </div>
+  </article>`;
+}
+
+function renderOverview() {
+  const entries = allVersionEntries();
+  const totalVariants = entries.reduce((n, e) => n + ((e.version.variants || []).length), 0);
+  const totalReady = entries.reduce((n, e) => n + versionReadiness(e.version).pass, 0);
+  refs.overviewSub.textContent = `${GENRES.length} games · ${entries.length} versions · ${totalVariants} variants · ${totalReady} network checks passing`;
+  refs.gamesMeta.textContent = `${GENRES.length} projects`;
+  refs.overviewStats.innerHTML = overviewStatsHtml(entries);
+  refs.gameGrid.innerHTML = GENRES.map(gameCardHtml).join('');
+  refs.overviewExportCount.textContent = `${state.exports.length} file${state.exports.length === 1 ? '' : 's'}`;
+  refs.overviewActivity.innerHTML = state.audit.length
+    ? state.audit.slice(0, 7).map((a) => `<div class="feed-item"><span class="feed-dot"></span><div><b>${esc(a.action)}</b><span>${esc(a.detail || '')}</span><small>${esc(a.time)}</small></div></div>`).join('')
+    : '<div class="empty-state">No activity yet. Open a game or export a build.</div>';
+  refs.overviewNetworks.innerHTML = NETWORKS.map((net) => {
+    let pass = 0;
+    entries.forEach((entry) => {
+      const row = versionReadiness(entry.version).results.find((r) => r.net.id === net.id);
+      if (row && row.status === 'pass') pass++;
+    });
+    return `<div class="network-summary-row"><span class="status-dot status-${pass === entries.length ? 'pass' : 'warn'}"></span><span>${esc(net.name)}</span><b>${pass}/${entries.length}</b></div>`;
+  }).join('');
+}
+
+function versionCardHtml(version, active) {
+  const r = versionReadiness(version);
+  const statusControl = state.role === 'agency'
+    ? `<select class="status-select ${version.status}" data-version-status="${escAttr(version.id)}" aria-label="Version status">
+        ${Object.entries(VERSION_STATUS).map(([key, meta]) => `<option value="${key}" ${version.status === key ? 'selected' : ''}>${meta.label}</option>`).join('')}
+      </select>`
+    : statusBadge(version.status);
+  const issues = r.issues.slice(0, 3);
+  const more = r.issues.length - issues.length;
+  return `<article class="version-card ${active ? 'active' : ''}">
+    <div class="version-card-head">
+      <div>
+        <h3>${esc(version.name)}</h3>
+        <p>${esc(version.notes || 'No description')}</p>
+      </div>
+      ${statusControl}
+    </div>
+    <div class="version-meta">
+      <span>${(version.variants || []).length} variants</span>
+      <span>Updated ${timeAgo(version.updated)}</span>
+      <span>${formatMB(r.sizeMB)}</span>
+      <span>HTML5</span>
+    </div>
+    <div class="version-readiness">
+      <div class="version-readiness-top">
+        <span class="readiness-dots">${readinessDots(r.results)}</span>
+        <b>${r.pass}/${NETWORKS.length} ready</b>
+        ${r.warn ? `<span class="muted">${r.warn} warning</span>` : ''}
+        ${r.fail ? `<span class="text-error">${r.fail} blocked</span>` : ''}
+      </div>
+      <div class="net-chips">${r.results.map(({ net, status }) => `<span class="net-chip ${status}">${esc(net.name)}</span>`).join('')}</div>
+    </div>
+    <div class="version-issues ${issues.length ? '' : 'ok'}">
+      ${issues.length ? issues.map((issue) => `<span>${esc(issue)}</span>`).join('') + (more > 0 ? `<span>+${more} more</span>` : '') : '<span>No blockers</span>'}
+    </div>
+    <div class="version-actions">
+      <button class="btn btn-primary" data-open-version="${escAttr(version.id)}">Open workspace</button>
+      <button class="btn btn-ghost agency-only" data-duplicate-version="${escAttr(version.id)}">Duplicate</button>
+      ${active ? '<span class="current-tag">Active</span>' : ''}
+    </div>
+  </article>`;
+}
+
+function renderVersionsView() {
+  const project = PROJECTS[state.genre];
+  const versions = state.versions[state.genre] || [];
+  const active = currentVersion();
+  const activeReadiness = active ? versionReadiness(active) : null;
+  const variants = versions.reduce((n, v) => n + ((v.variants || []).length), 0);
+  const testing = versions.filter((v) => v.status === 'testing').length;
+  refs.versionGameName.textContent = project.name;
+  refs.versionGameLabel.textContent = `${project.label} · ${versions.length} versions`;
+  refs.versionGameSub.textContent = `${variants} variants · ${active ? active.name : 'No active version'}`;
+  refs.versionGameAvatar.textContent = project.name.slice(0, 1);
+  if (active) {
+    const brand = (active.cfg && active.cfg.brand) || DEFAULT_CONFIGS[state.genre].brand;
+    refs.versionGameAvatar.style.background = brand.primary;
+    refs.versionGameAvatar.style.color = contrastInk(brand.primary);
+  }
+  refs.versionStats.innerHTML = [
+    { label: 'Versions', value: versions.length, sub: `${testing} testing` },
+    { label: 'Variants', value: variants, sub: 'across versions' },
+    { label: 'Active readiness', value: activeReadiness ? `${activeReadiness.pass}/${NETWORKS.length}` : '—', sub: activeReadiness && activeReadiness.fail ? `${activeReadiness.fail} blocked` : (activeReadiness && activeReadiness.warn ? `${activeReadiness.warn} warning` : 'all checks pass') },
+    { label: 'Active size', value: activeReadiness ? formatMB(activeReadiness.sizeMB) : '—', sub: active && active.build ? active.build.name : '' }
+  ].map((s) => `<div class="stat-card"><span>${s.label}</span><b>${s.value}</b><small>${esc(s.sub)}</small></div>`).join('');
+  refs.versionGrid.innerHTML = versions
+    .slice()
+    .sort((a, b) => versionNumber(b) - versionNumber(a))
+    .map((version) => versionCardHtml(version, !!active && version.id === active.id))
+    .join('');
+}
+
+/* ------------------------------------------------------------------ */
+/* Navigation / versions                                               */
+/* ------------------------------------------------------------------ */
+
+function setView(view) {
+  if (!['overview', 'versions', 'workspace'].includes(view)) return;
+  if (state.view === 'workspace' || view !== 'workspace') syncActiveVersion();
+  state.view = view;
+  if (view !== 'workspace') state.layoutEdit = false;
+  renderAll();
+}
+
+function openOverview() {
+  syncActiveVersion();
+  state.view = 'overview';
+  state.layoutEdit = false;
+  renderAll();
+}
+
+function openVersions(genre) {
+  if (genre && genre !== state.genre) {
+    syncActiveVersion();
+    state.genre = genre;
+  } else {
+    syncActiveVersion();
+  }
+  loadVersionForGenre(state.genre, state.activeVersion[state.genre]);
+  state.tab = 'brand';
+  state.layoutEdit = false;
+  state.events = [];
+  state.view = 'versions';
+  renderAll();
+}
+
+function openWorkspaceVersion(versionId) {
+  syncActiveVersion();
+  loadVersionForGenre(state.genre, versionId);
+  state.view = 'workspace';
+  state.tab = 'brand';
+  state.layoutEdit = false;
+  state.events = [];
+  renderAll();
+  pushAudit('Version opened', currentVersion() ? currentVersion().name : versionId);
+  showToast(`${currentVersion() ? currentVersion().name : versionId} opened`);
+}
+
+function createVersion() {
+  if (state.role === 'client') return;
+  syncActiveVersion();
+  const list = state.versions[state.genre];
+  const source = currentVersion() || list[0];
+  if (!source) return;
+  const id = nextVersionId(list);
+  const copy = deepClone(source);
+  copy.id = id;
+  copy.name = `${id} · Draft`;
+  copy.status = 'draft';
+  copy.notes = `Duplicated from ${source.name}`;
+  copy.updated = Date.now();
+  copy.activeVariant = 0;
+  list.push(copy);
+  pushAudit('Version created', copy.name);
+  renderAll();
+  showToast(`${copy.name} created as a draft`);
+}
+
+function duplicateVersion(versionId) {
+  if (state.role === 'client') return;
+  syncActiveVersion();
+  const list = state.versions[state.genre];
+  const source = list.find((v) => v.id === versionId);
+  if (!source) return;
+  const id = nextVersionId(list);
+  const suffix = String(source.name).split('·')[1];
+  const copy = deepClone(source);
+  copy.id = id;
+  copy.name = `${id} · ${suffix ? suffix.trim() : 'Copy'}`;
+  copy.status = 'draft';
+  copy.notes = `Duplicated from ${source.name}`;
+  copy.updated = Date.now();
+  copy.activeVariant = 0;
+  list.push(copy);
+  pushAudit('Version duplicated', copy.name);
+  renderAll();
+  showToast(`${copy.name} created as a draft`);
+}
+
+function setVersionStatus(versionId, status) {
+  if (state.role === 'client' || !VERSION_STATUS[status]) return;
+  const version = (state.versions[state.genre] || []).find((v) => v.id === versionId);
+  if (!version) return;
+  version.status = status;
+  version.updated = Date.now();
+  pushAudit('Version status', `${version.name} · ${VERSION_STATUS[status].label}`);
+  renderAll();
+  showToast(`${version.name} marked ${VERSION_STATUS[status].label.toLowerCase()}`);
+}
+
+function validateAllVersions() {
+  const entries = allVersionEntries();
+  let pass = 0;
+  let warn = 0;
+  let total = 0;
+  entries.forEach((entry) => {
+    const r = versionReadiness(entry.version);
+    pass += r.pass;
+    warn += r.warn;
+    total += r.results.length;
+  });
+  pushAudit('Validated all', `${pass}/${total} checks pass`);
+  showToast(`${pass}/${total} checks pass${warn ? ` · ${warn} warning${warn === 1 ? '' : 's'}` : ''}`);
 }
 
 /* ------------------------------------------------------------------ */
@@ -2232,7 +2952,22 @@ function handleUpload(file) {
 /* ------------------------------------------------------------------ */
 
 function renderAll() {
+  const view = ['overview', 'versions', 'workspace'].includes(state.view) ? state.view : 'overview';
+  state.view = view;
+  refs.overviewView.hidden = view !== 'overview';
+  refs.versionsView.hidden = view !== 'versions';
+  refs.workspaceView.hidden = view !== 'workspace';
+  refs.bottombar.hidden = view !== 'workspace';
+  document.body.dataset.view = view;
   renderTopbar();
+  if (view === 'overview') {
+    renderOverview();
+    return;
+  }
+  if (view === 'versions') {
+    renderVersionsView();
+    return;
+  }
   renderProjectHeader();
   renderCustomTabs();
   renderBuildPanel();
@@ -2256,8 +2991,10 @@ function init() {
       || (typeof window.__DEMO_PROJECT__ === 'string' ? window.__DEMO_PROJECT__ : null);
     if (projectParam && GENRES.includes(projectParam)) {
       state.genre = projectParam;
-      const variant = state.variants[projectParam][state.activeVariant[projectParam]];
-      if (variant) state.configs[projectParam] = deepClone(variant.cfg);
+      loadVersionForGenre(projectParam, state.activeVersion[projectParam]);
+      state.view = 'workspace';
+    } else {
+      state.view = 'overview';
     }
   }
   if (!state.audit.length) {
@@ -2270,6 +3007,66 @@ function init() {
   refs.roleToggle.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-role]');
     if (btn) setRole(btn.dataset.role);
+  });
+  refs.crumbs.addEventListener('click', (e) => {
+    const nav = e.target.closest('[data-nav]');
+    if (!nav) return;
+    if (nav.dataset.nav === 'overview') openOverview();
+    if (nav.dataset.nav === 'versions') openVersions();
+  });
+  refs.saveBtn.addEventListener('click', () => {
+    syncActiveVersion();
+    const version = currentVersion();
+    pushAudit('Version saved', version ? version.name : 'workspace');
+    showToast('Version saved');
+  });
+  refs.backVersionsBtn.addEventListener('click', () => openVersions());
+  refs.versionsBackBtn.addEventListener('click', openOverview);
+  refs.newVersionBtn.addEventListener('click', createVersion);
+  refs.overviewNewVersion.addEventListener('click', createVersion);
+  refs.overviewNewVariant.addEventListener('click', () => {
+    const versionId = state.activeVersion[state.genre];
+    addVariant();
+    openWorkspaceVersion(versionId);
+  });
+  refs.gameGrid.addEventListener('click', (e) => {
+    const card = e.target.closest('[data-game]');
+    if (card) openVersions(card.dataset.game);
+  });
+  refs.gameGrid.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('[data-game]');
+    if (!card) return;
+    e.preventDefault();
+    openVersions(card.dataset.game);
+  });
+  refs.versionGrid.addEventListener('click', (e) => {
+    const open = e.target.closest('[data-open-version]');
+    if (open) { openWorkspaceVersion(open.dataset.openVersion); return; }
+    const duplicate = e.target.closest('[data-duplicate-version]');
+    if (duplicate) duplicateVersion(duplicate.dataset.duplicateVersion);
+  });
+  refs.versionGrid.addEventListener('change', (e) => {
+    const select = e.target.closest('[data-version-status]');
+    if (select) setVersionStatus(select.dataset.versionStatus, select.value);
+  });
+  refs.overviewView.addEventListener('click', (e) => {
+    const action = e.target.closest('[data-action]');
+    if (!action) return;
+    const kind = action.dataset.action;
+    if (kind === 'open-workspace') {
+      openWorkspaceVersion(state.activeVersion[state.genre]);
+    } else if (kind === 'validate-all') {
+      validateAllVersions();
+    } else if (kind === 'overview-exports') {
+      openExportsModal();
+    } else if (kind === 'new-variant') {
+      const versionId = state.activeVersion[state.genre];
+      addVariant();
+      openWorkspaceVersion(versionId);
+    } else if (kind === 'overview-versions') {
+      openVersions();
+    }
   });
   refs.customTabs.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-tab]');
@@ -2416,7 +3213,7 @@ function init() {
   refs.exportAllBtn.addEventListener('click', exportAll);
   refs.exportsBtn.addEventListener('click', openExportsModal);
   refs.shareBtn.addEventListener('click', async () => {
-    saveActiveVariant();
+    syncActiveVersion();
     const url = location.href.split('#')[0] + '#s=' + encodeState();
     try {
       await navigator.clipboard.writeText(url);

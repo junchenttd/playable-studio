@@ -16,7 +16,8 @@
       </a>
 
       <div class="topbar-center">
-        <label class="project-picker">
+        <nav class="crumbs" id="crumbs" hidden></nav>
+        <label class="project-picker" id="projectPicker">
           <span>Project</span>
           <select id="projectSelect">
             <option value="hyper">Neon Runner</option>
@@ -32,12 +33,78 @@
           <button data-role="agency" class="active">Agency</button>
           <button data-role="client">Client</button>
         </div>
+        <button class="btn btn-ghost" id="saveBtn">Save</button>
         <button class="btn btn-ghost" id="shareBtn">Share</button>
         <button class="btn btn-ghost agency-only" id="resetBtn">Reset</button>
       </div>
     </header>
 
-    <main class="workspace">
+    <main class="view overview-view" id="overviewView">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">Workspace overview</p>
+          <h1>Three games. One build loop.</h1>
+          <p class="page-sub" id="overviewSub">Playable ads for hyper-casual, puzzle, and RPG teams.</p>
+        </div>
+        <div class="page-actions agency-only">
+          <button class="btn btn-ghost" id="overviewNewVariant">+ New variant</button>
+          <button class="btn btn-primary" id="overviewNewVersion">+ New version</button>
+        </div>
+      </header>
+
+      <div class="stat-row" id="overviewStats"></div>
+
+      <div class="overview-grid">
+        <section class="panel games-panel">
+          <div class="panel-head"><h2>Games</h2><span class="muted" id="gamesMeta">3 projects</span></div>
+          <div class="games-grid" id="gameGrid"></div>
+          <div class="section-head"><h3>Network checks</h3><span class="muted">all versions</span></div>
+          <div class="network-summary" id="overviewNetworks"></div>
+        </section>
+
+        <aside class="panel side-panel">
+          <div class="panel-head"><h2>Recent activity</h2><span class="pill pill-ok">Live</span></div>
+          <div class="activity-feed" id="overviewActivity"></div>
+          <div class="divider"></div>
+          <div class="panel-head"><h2>Quick actions</h2></div>
+          <div class="quick-actions">
+            <button class="quick-action" data-action="open-workspace"><b>Open workspace</b><span>Continue the active version</span></button>
+            <button class="quick-action" data-action="validate-all"><b>Validate all</b><span>Check every version</span></button>
+            <button class="quick-action" data-action="overview-exports"><b>Exports</b><span id="overviewExportCount">0 files</span></button>
+            <button class="quick-action agency-only" data-action="overview-versions"><b>Versions</b><span>Manage readiness</span></button>
+          </div>
+        </aside>
+      </div>
+
+      <section class="loop-strip panel">
+        <div class="loop-step"><span>01</span><div><b>Master build</b><small>Upload one ZIP or single HTML with a manifest.</small></div></div>
+        <div class="loop-step"><span>02</span><div><b>Safe customize</b><small>Client edits only the sections you unlock.</small></div></div>
+        <div class="loop-step"><span>03</span><div><b>Validate</b><small>Size, package, CTA and network rules before export.</small></div></div>
+        <div class="loop-step"><span>04</span><div><b>Export</b><small>Network-ready packages and a full ZIP in one click.</small></div></div>
+      </section>
+    </main>
+
+    <main class="view versions-view" id="versionsView" hidden>
+      <header class="page-head">
+        <div class="game-head">
+          <span class="game-avatar" id="versionGameAvatar">P</span>
+          <div>
+            <p class="eyebrow" id="versionGameLabel">Puzzle</p>
+            <h1 id="versionGameName">Pair Pop</h1>
+            <p class="page-sub" id="versionGameSub">2 versions · 3 variants</p>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-ghost" id="versionsBackBtn">← Overview</button>
+          <button class="btn btn-primary agency-only" id="newVersionBtn">+ New version</button>
+        </div>
+      </header>
+
+      <div class="stat-row" id="versionStats"></div>
+      <div class="version-grid" id="versionGrid"></div>
+    </main>
+
+    <main class="workspace" id="workspaceView" hidden>
       <aside class="panel build-panel">
         <div class="panel-head">
           <h2>Build</h2>
@@ -70,7 +137,7 @@
 
       <section class="stage-panel">
         <div class="stage-head">
-          <div class="stage-title"><span class="live-dot"></span><strong id="stageTitle">Neon Runner</strong><span class="pill agency-only" id="stageGenre">Hyper</span><span class="muted" id="stageSub">390 × 844 · HTML5</span></div>
+          <div class="stage-title"><button class="link-btn stage-back" id="backVersionsBtn">← Versions</button><span class="pill" id="stageVersion">v1.1 · Hook test</span><strong id="stageTitle">Neon Runner</strong><span class="pill agency-only" id="stageGenre">Hyper</span><span class="muted" id="stageSub">390 × 844 · HTML5</span></div>
           <div class="stage-actions">
             <button class="icon-btn" id="reloadBtn" title="Reload preview">↻</button>
             <button class="icon-btn" id="fullscreenBtn" title="Open fullscreen">⤢</button>
@@ -106,7 +173,7 @@
       </aside>
     </main>
 
-    <footer class="bottombar">
+    <footer class="bottombar" id="bottombar">
       <div class="readiness">
         <div class="readiness-top"><strong id="readinessText">5/5 ready</strong><span class="muted" id="sizeText">0.4 MB estimated</span></div>
         <div class="progress"><span id="progressBar"></span></div>
