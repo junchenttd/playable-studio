@@ -86,6 +86,17 @@ const PROJECTS = {
   rpg: { name: 'Hero Siege', slug: 'hero_siege', label: 'RPG' }
 };
 
+const ACCESS_ITEMS = [
+  { key: 'brand', label: 'Brand & logo', desc: 'Colors, theme presets, wordmark' },
+  { key: 'gameplay', label: 'Gameplay', desc: 'Genre-specific game knobs' },
+  { key: 'audio', label: 'Audio', desc: 'BGM, SFX, volume' },
+  { key: 'cta', label: 'CTA & store links', desc: 'Button copy, end card, store URLs' },
+  { key: 'layout', label: 'Layout', desc: 'Drag and position every element' },
+  { key: 'language', label: 'Language', desc: 'EN / VI / ZH runtime labels' }
+];
+
+const defaultAccess = () => ({ brand: true, gameplay: true, audio: true, cta: true, layout: true, language: true });
+
 const LAYOUT_ELEMENTS = {
   hyper: [
     { key: 'logo', label: 'Logo / wordmark' },
@@ -1090,7 +1101,7 @@ function defaultState() {
     },
     variants: defaultVariants(),
     activeVariant: { hyper: 0, puzzle: 0, rpg: 0 },
-    brandLocked: false,
+    access: defaultAccess(),
     previewPlatform: 'auto',
     layoutEdit: false,
     audit: [],
@@ -1167,7 +1178,7 @@ function encodeState() {
     builds: state.builds,
     variants: state.variants,
     activeVariant: state.activeVariant,
-    brandLocked: state.brandLocked,
+    access: state.access,
     previewPlatform: state.previewPlatform
   };
   return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
@@ -1199,7 +1210,12 @@ function applyPayload(payload) {
   }
   if (payload.variants) state.variants = payload.variants;
   if (payload.activeVariant) state.activeVariant = Object.assign({ hyper: 0, puzzle: 0, rpg: 0 }, payload.activeVariant);
-  state.brandLocked = !!payload.brandLocked;
+  const incoming = payload.access && typeof payload.access === 'object' ? payload.access : {};
+  ACCESS_ITEMS.forEach(({ key }) => {
+    if (typeof incoming[key] === 'boolean') state.access[key] = incoming[key];
+  });
+  if (payload.brandLocked) state.access.brand = false;
+  if (state.role === 'client' && state.tab === 'access') state.tab = 'brand';
   state.previewPlatform = ['auto', 'ios', 'android'].includes(payload.previewPlatform) ? payload.previewPlatform : 'auto';
   state.layoutEdit = false;
 }
@@ -1255,8 +1271,14 @@ function renderEventLog() {
 function renderTopbar() {
   refs.projectSelect.value = state.genre;
   $$('#roleToggle button').forEach((b) => b.classList.toggle('active', b.dataset.role === state.role));
-  refs.rolePill.textContent = state.role === 'agency' ? 'Agency' : 'Client';
+  const lockedCount = ACCESS_ITEMS.filter(({ key }) => !state.access[key]).length;
+  refs.rolePill.textContent = state.role === 'agency' ? 'Agency' : (lockedCount ? `Client · ${lockedCount} locked` : 'Client');
+  refs.rolePill.title = state.role === 'agency'
+    ? 'Agency view: full controls'
+    : `${ACCESS_ITEMS.length - lockedCount} of ${ACCESS_ITEMS.length} sections editable`;
   refs.rolePill.className = 'pill ' + (state.role === 'agency' ? 'pill-ok' : 'pill-warn');
+  refs.buildFile.disabled = state.role === 'client';
+  refs.heavyToggle.disabled = state.role === 'client';
   document.body.classList.toggle('role-client', state.role === 'client');
   refs.variantChips.innerHTML = state.variants[state.genre].map((v, i) =>
     `<button class="variant-chip ${i === state.activeVariant[state.genre] ? 'active' : ''}" data-variant="${i}">${esc(v.name)}</button>`
@@ -1264,7 +1286,13 @@ function renderTopbar() {
 }
 
 function renderCustomTabs() {
-  $$('#customTabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === state.tab));
+  $$('#customTabs button').forEach((b) => {
+    const item = ACCESS_ITEMS.find((a) => a.key === b.dataset.tab);
+    const locked = state.role === 'client' && item && !state.access[item.key];
+    b.classList.toggle('active', b.dataset.tab === state.tab);
+    b.classList.toggle('tab-locked', !!locked);
+    if (item) b.title = locked ? 'Read-only: locked by the agency' : 'Client can edit this section';
+  });
 }
 
 function renderProjectHeader() {
@@ -1314,14 +1342,15 @@ function switchRow(label, help, key, checked) {
 
 function renderCustomPanel() {
   const cfg = currentCfg();
-  const locked = state.role === 'client' && state.brandLocked;
+  const item = ACCESS_ITEMS.find((a) => a.key === state.tab);
+  const locked = state.role === 'client' && !!item && !state.access[item.key];
   let html = '';
 
   if (state.tab === 'brand') {
     html += `<div class="preset-row">${PRESETS.map((p, i) => `
       <button class="preset" data-preset="${i}"><span class="preset-swatches">${['primary', 'secondary', 'accent', 'bg'].map((k) => `<i style="background:${p.colors[k]}"></i>`).join('')}</span>${esc(p.name)}</button>
     `).join('')}</div>`;
-    html += `<div class="${locked ? 'lock-field' : ''}">
+    html += `<div>
       ${colorField('Primary', 'brand.primary', cfg.brand.primary)}
       ${colorField('Secondary', 'brand.secondary', cfg.brand.secondary)}
       ${colorField('Accent', 'brand.accent', cfg.brand.accent)}
@@ -1330,9 +1359,8 @@ function renderCustomPanel() {
       <div class="field"><label>Logo / wordmark</label><input type="text" data-cfg="brand.logo" value="${escAttr(cfg.brand.logo)}" maxlength="24"></div>
     </div>`;
     if (state.role === 'agency') {
-      html += `<div class="lock-row"><label class="switch-row"><span><strong>Lock brand for client</strong><small>Client can edit copy, audio, CTA — not colors or logo.</small></span><input type="checkbox" id="brandLock" ${state.brandLocked ? 'checked' : ''}></label></div>`;
-    } else if (state.brandLocked) {
-      html += `<div class="help warn">Brand fields are locked by the agency. You can still edit gameplay, audio, CTA and language.</div>`;
+      const brandLocked = !state.access.brand;
+      html += `<div class="lock-row"><div class="access-summary"><span><strong>Client access</strong><small>${brandLocked ? 'Brand is read-only for this client.' : 'Client can edit brand fields.'}</small></span><button class="link-btn" data-goto-access>Manage →</button></div></div>`;
     }
   }
 
@@ -1407,9 +1435,31 @@ function renderCustomPanel() {
     </div></div>`;
   }
 
+  if (state.tab === 'access') {
+    if (state.role === 'client') {
+      html += `<div class="help warn">Access controls are agency-only.</div>`;
+    } else {
+      const editable = ACCESS_ITEMS.filter((a) => state.access[a.key]).length;
+      html += `<div class="help">Choose what this client can change. Locked sections stay visible but read-only.</div>`;
+      html += `<div class="access-grid">${ACCESS_ITEMS.map((a) => `
+        <label class="access-row ${state.access[a.key] ? 'on' : 'off'}">
+          <span><strong>${esc(a.label)}</strong><small>${esc(a.desc)}</small></span>
+          <span class="access-state">${state.access[a.key] ? 'Editable' : 'Locked'}</span>
+          <input type="checkbox" data-access="${a.key}" ${state.access[a.key] ? 'checked' : ''}>
+        </label>`).join('')}</div>`;
+      html += `<div class="access-actions"><button class="btn btn-soft" data-access-bulk="all">Allow all</button><button class="btn btn-soft" data-access-bulk="none">Lock all</button></div>`;
+      html += `<div class="help">${editable} of ${ACCESS_ITEMS.length} sections editable. Switch to Client to see the result.</div>`;
+    }
+  }
+
   refs.customBody.innerHTML = html;
+  refs.customBody.classList.toggle('access-readonly', !!locked);
   if (locked) {
-    refs.customBody.querySelectorAll('[data-cfg^="brand."]').forEach((el) => { el.disabled = true; });
+    const banner = document.createElement('div');
+    banner.className = 'access-banner';
+    banner.innerHTML = `<strong>Read-only</strong><span>${esc(item.label)} is locked by the agency for this project.</span>`;
+    refs.customBody.prepend(banner);
+    refs.customBody.querySelectorAll('input, select, textarea, button').forEach((el) => { el.disabled = true; });
   }
 }
 
@@ -1453,7 +1503,8 @@ function renderValidation() {
 
 function renderPreview() {
   saveActiveVariant();
-  const html = buildPlayableHTML(state.genre, currentCfg(), 'preview', { mode: 'preview', previewPlatform: state.previewPlatform, layoutEdit: state.layoutEdit });
+  const canDrag = state.role !== 'client' || state.access.layout;
+  const html = buildPlayableHTML(state.genre, currentCfg(), 'preview', { mode: 'preview', previewPlatform: state.previewPlatform, layoutEdit: state.layoutEdit && canDrag });
   refs.previewFrame.srcdoc = html;
 }
 
@@ -1489,6 +1540,10 @@ function switchGenre(genre) {
 }
 
 function applyPreset(index) {
+  if (state.role === 'client' && !state.access.brand) {
+    showToast('Brand is locked by the agency');
+    return;
+  }
   const preset = PRESETS[index];
   if (!preset) return;
   Object.assign(currentCfg().brand, preset.colors);
@@ -1501,15 +1556,18 @@ function applyPreset(index) {
 
 function setRole(role) {
   state.role = role === 'client' ? 'client' : 'agency';
+  if (state.role === 'client' && state.tab === 'access') state.tab = 'brand';
+  if (state.role === 'client' && !state.access.layout) state.layoutEdit = false;
   renderTopbar();
   renderProjectHeader();
+  renderCustomTabs();
   renderCustomPanel();
-  refs.rolePill.textContent = state.role === 'agency' ? 'Agency' : 'Client';
   pushAudit('Role switched', state.role);
-  showToast(state.role === 'client' ? 'Client view: only approved fields' : 'Agency view: full controls');
+  showToast(state.role === 'client' ? 'Client view: agency access rules apply' : 'Agency view: full controls');
 }
 
 function addVariant() {
+  if (state.role === 'client') return;
   saveActiveVariant();
   const list = state.variants[state.genre];
   const next = list.length + 1;
@@ -1635,8 +1693,23 @@ function openExportsModal() {
 
 function onCfgInput(e) {
   const el = e.target;
+  if (el.dataset && el.dataset.access) {
+    if (e.type !== 'change') return;
+    const accessKey = el.dataset.access;
+    state.access[accessKey] = el.checked;
+    renderCustomTabs();
+    renderCustomPanel();
+    pushAudit('Client access', `${ACCESS_ITEMS.find((a) => a.key === accessKey).label} ${el.checked ? 'editable' : 'locked'}`);
+    showToast(el.checked ? 'Client can edit this section' : 'Section locked for client');
+    return;
+  }
   const key = el.dataset && el.dataset.cfg;
   if (!key) return;
+  const section = key.split('.')[0];
+  if (state.role === 'client' && ACCESS_ITEMS.some((a) => a.key === section) && !state.access[section]) {
+    renderCustomPanel();
+    return;
+  }
   let value = el.type === 'checkbox' ? el.checked : el.value;
   if (el.type === 'range') value = Number(value);
   setPath(currentCfg(), key, value);
@@ -1752,10 +1825,28 @@ function init() {
   refs.customBody.addEventListener('input', onCfgInput);
   refs.customBody.addEventListener('change', onCfgInput);
   refs.customBody.addEventListener('click', (e) => {
+    const bulk = e.target.closest('[data-access-bulk]');
+    if (bulk) {
+      const allow = bulk.dataset.accessBulk === 'all';
+      ACCESS_ITEMS.forEach(({ key }) => { state.access[key] = allow; });
+      renderCustomTabs();
+      renderCustomPanel();
+      pushAudit('Client access', allow ? 'all sections editable' : 'all sections locked');
+      showToast(allow ? 'Client can edit every section' : 'Every section locked for client');
+      return;
+    }
+    const goAccess = e.target.closest('[data-goto-access]');
+    if (goAccess) {
+      state.tab = 'access';
+      renderCustomTabs();
+      renderCustomPanel();
+      return;
+    }
     const preset = e.target.closest('[data-preset]');
     if (preset) { applyPreset(Number(preset.dataset.preset)); return; }
     const lang = e.target.closest('[data-lang]');
     if (lang) {
+      if (state.role === 'client' && !state.access.language) return;
       currentCfg().lang = lang.dataset.lang;
       $$('#customTabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === state.tab));
       renderCustomPanel();
@@ -1765,6 +1856,7 @@ function init() {
     }
     const ctaPreset = e.target.closest('[data-cta-preset]');
     if (ctaPreset) {
+      if (state.role === 'client' && !state.access.cta) return;
       currentCfg().cta.text = ctaPreset.dataset.ctaPreset;
       renderCustomPanel();
       schedulePreview();
@@ -1781,6 +1873,7 @@ function init() {
     }
     const layoutToggle = e.target.closest('#layoutEditToggle');
     if (layoutToggle) {
+      if (state.role === 'client' && !state.access.layout) return;
       state.layoutEdit = layoutToggle.checked;
       renderCustomPanel();
       renderPreview();
@@ -1789,6 +1882,7 @@ function init() {
     }
     const resetOne = e.target.closest('[data-reset-layout]');
     if (resetOne) {
+      if (state.role === 'client' && !state.access.layout) return;
       const key = resetOne.dataset.resetLayout;
       const defaults = DEFAULT_CONFIGS[state.genre].layout || {};
       currentCfg().layout = currentCfg().layout || {};
@@ -1800,14 +1894,17 @@ function init() {
     }
     const action = e.target.closest('[data-action]');
     if (action && action.dataset.action === 'test-sfx') {
+      if (state.role === 'client' && !state.access.audio) return;
       refs.previewFrame.contentWindow.postMessage({ type: 'demo-test-sound' }, '*');
       return;
     }
     if (action && action.dataset.action === 'test-bgm') {
+      if (state.role === 'client' && !state.access.audio) return;
       refs.previewFrame.contentWindow.postMessage({ type: 'demo-test-bgm' }, '*');
       return;
     }
     if (action && action.dataset.action === 'reset-layout') {
+      if (state.role === 'client' && !state.access.layout) return;
       currentCfg().layout = deepClone(DEFAULT_CONFIGS[state.genre].layout || {});
       renderCustomPanel();
       renderPreview();
@@ -1815,16 +1912,13 @@ function init() {
       showToast('Layout reset to defaults');
       return;
     }
-    const lock = e.target.closest('#brandLock');
-    if (lock) {
-      state.brandLocked = lock.checked;
-      renderCustomPanel();
-      pushAudit('Brand lock', lock.checked ? 'on' : 'off');
-      showToast(lock.checked ? 'Brand fields locked for client' : 'Brand fields unlocked');
-    }
   });
-  refs.buildFile.addEventListener('change', (e) => handleUpload(e.target.files && e.target.files[0]));
+  refs.buildFile.addEventListener('change', (e) => {
+    if (state.role === 'client') return;
+    handleUpload(e.target.files && e.target.files[0]);
+  });
   refs.heavyToggle.addEventListener('change', (e) => {
+    if (state.role === 'client') return;
     currentBuild().heavy = e.target.checked;
     renderBuildPanel();
     renderValidation();
@@ -1871,6 +1965,7 @@ function init() {
     }
   });
   refs.resetBtn.addEventListener('click', () => {
+    if (state.role === 'client') return;
     if (!confirm('Reset the demo to default builds and variants?')) return;
     history.replaceState(null, '', location.pathname);
     state = defaultState();

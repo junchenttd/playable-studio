@@ -92,13 +92,13 @@ Buttons: **Play demo** · **Start a pilot**
 
 **Eyebrow:** The client workspace
 **H2:** Your team can ship the variant. *Not just request it.*
-**Lede:** The dashboard exposes only what you approve. Your client changes it, previews it, validates it, and downloads it — while brand rules stay locked.
+**Lede:** The dashboard exposes only what you approve, section by section. Your client changes it, previews it, validates it, and downloads it — while locked sections stay read-only.
 
 **Feature list:**
 
 | # | Feature | Copy |
 |---|---|---|
-| 01 | Brand | Colors, logo, theme presets. Lockable per client. |
+| 01 | Brand & access | Colors, logo, theme presets — plus a per-section lock for every panel. |
 | 02 | Gameplay | Speed, timer, moves, hero, skill, enemy HP. |
 | 03 | Audio | BGM, SFX, volume. No external files required. |
 | 04 | CTA | App Store + Google Play URLs. Runtime picks by device. |
@@ -107,7 +107,7 @@ Buttons: **Play demo** · **Start a pilot**
 
 **Button:** Open the dashboard demo →
 
-**Image badges:** Client view / brand locked · 4/5 ready / Meta needs ZIP · Export all / 5 networks
+**Image badges:** Section locks / client-safe controls · 4/5 ready / Meta needs ZIP · Export all / 5 networks
 
 ---
 
@@ -221,13 +221,13 @@ Meta: Made in Vietnam · © 2026 Playable Studio
 Rebuild after changing the site or demo:
 
 ```bash
-cd playable-pitch
-./build-single-file.py
+./build-single-file.py   # pitch + inlined demo overlay
+./build-demo.py          # standalone demo/playable-studio-demo.html
 ```
 
-The script reads `index.html`, `styles.css`, `script.js`, `assets/dashboard.png`, and `demo/`, then rewrites demo links to overlay triggers and embeds the demo document as a JS string used for `iframe.srcdoc`.
+The scripts read `index.html`, `styles.css`, `script.js`, `assets/dashboard.png`, and `demo/`; the pitch build rewrites demo links to overlay triggers and embeds the demo document as a JS string used for `iframe.srcdoc`.
 
-Size: ~466 KB. No network requests at all.
+Size: ~496 KB. No network requests at all.
 
 ---
 
@@ -240,6 +240,7 @@ Size: ~466 KB. No network requests at all.
 | Interactions | `script.js` | Reveal, mobile menu, sample phone animation |
 | Dashboard screenshot | `assets/dashboard.png` | Dashboard UI changes |
 | Demo | `demo/` | Product behavior changes |
+| Standalone demo build | `build-demo.py` | Demo changes |
 | Single-file build | `build-single-file.py` | Site or demo changes |
 | Single-file output | `playable-studio-pitch.html` | Regenerate with the script |
 | This copy deck | `PITCH-CONTENT.md` | Keep in sync with `index.html` |
